@@ -1,0 +1,3992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTEMA INTEGRADO CONTÁBIL - SYSTEC AUTOMAÇÃO COMERCIAL</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+    if(window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+;
+    }
+</script>
+
+<style>
+/* ================= PALETA DE CORES EXPANDIDA (ESTILO TERMINAL) ================= */
+:root {
+    --bg-color: #0f172a
+;
+    --terminal-color: #38bdf8
+;      /* AZUL SISTEMA PADRÃO DOMÍNIO */
+    --terminal-dark: #1e3a8a
+;
+    --terminal-hover: #1e40af
+;
+    --status-color: #f1f5f9
+;
+    --alert-color: #ef4444
+;
+    --text-filled: #ffffff
+;
+    --scanline-opacity: 0.25
+;
+}
+html[data-theme="green"], body[data-theme="green"] {
+    --bg-color: #030a02
+;
+    --terminal-color: #33ff33
+;      /* VERDE CRT TRADICIONAL */
+    --terminal-dark: #003300
+;
+    --terminal-hover: #004400
+;
+    --status-color: #ffff33
+;
+    --alert-color: #ff3333
+;
+    --text-filled: #ffffaa
+;
+}
+html[data-theme="amber"], body[data-theme="amber"] {
+    --bg-color: #0b0600
+;
+    --terminal-color: #ffb000
+;      /* ÂMBAR IBM */
+    --terminal-dark: #442200
+;
+    --terminal-hover: #553300
+;
+    --status-color: #33ff33
+;
+    --alert-color: #ff3333
+;
+    --text-filled: #ffeedd
+;
+}
+html[data-theme="as400-blue"], body[data-theme="as400-blue"] {
+    --bg-color: #000022
+;
+    --terminal-color: #00ddff
+;      /* COBALTO MAINFRAME */
+    --terminal-dark: #000055
+;
+    --terminal-hover: #000077
+;
+    --status-color: #ffff33
+;
+    --alert-color: #ff55ff
+;
+    --text-filled: #e0ffff
+;
+}
+html[data-theme="industrial-gray"], body[data-theme="industrial-gray"] {
+    --bg-color: #1e222b
+;
+    --terminal-color: #e2e8f0
+;      /* CINZA INDUSTRIAL ALTA DENSIDADE */
+    --terminal-dark: #334155
+;
+    --terminal-hover: #475569
+;
+    --status-color: #38bdf8
+;
+    --alert-color: #f43f5e
+;
+    --text-filled: #ffffff
+;
+}
+html[data-theme="white-fosforo"], body[data-theme="white-fosforo"] {
+    --bg-color: #0a0a0a
+;
+    --terminal-color: #e0e0e0
+;      /* FÓSFORO BRANCO COMPAQ */
+    --terminal-dark: #333333
+;
+    --terminal-hover: #444444
+;
+    --status-color: #ffff33
+;
+    --alert-color: #ff5555
+;
+    --text-filled: #ffffff
+;
+}
+html[data-theme="cyber"], body[data-theme="cyber"] {
+    --bg-color: #120012
+;
+    --terminal-color: #ff0055
+;      /* NEON CYBERPUNK */
+    --terminal-dark: #330011
+;
+    --terminal-hover: #550022
+;
+    --status-color: #00ffff
+;
+    --alert-color: #ffff00
+;
+    --text-filled: #ffbbee
+;
+}
+html[data-theme="violet"], body[data-theme="violet"] {
+    --bg-color: #080014
+;
+    --terminal-color: #b026ff
+;      /* VIOLETA SYNTHWAVE */
+    --terminal-dark: #2b003c
+;
+    --terminal-hover: #4b006b
+;
+    --status-color: #00f5d4
+;
+    --alert-color: #ff2d75
+;
+    --text-filled: #f8e9ff
+;
+}
+html[data-theme="matrix"], body[data-theme="matrix"] {
+    --bg-color: #000800
+;
+    --terminal-color: #00ff88
+;      /* MATRIX DIGITAL RAIN */
+    --terminal-dark: #001f12
+;
+    --terminal-hover: #00331a
+;
+    --status-color: #d7ff00
+;
+    --alert-color: #ff003c
+;
+    --text-filled: #dffff0
+;
+}
+html[data-theme="ice"], body[data-theme="ice"] {
+    --bg-color: #020817
+;
+    --terminal-color: #7dd3fc
+;      /* AZUL GELO */
+    --terminal-dark: #082f49
+;
+    --terminal-hover: #0e7490
+;
+    --status-color: #f0f9ff
+;
+    --alert-color: #f97316
+;
+    --text-filled: #e0f2fe
+;
+}
+html[data-theme="fire"], body[data-theme="fire"] {
+    --bg-color: #110500
+;
+    --terminal-color: #ff5a1f
+;      /* LARANJA FOGO */
+    --terminal-dark: #3d1000
+;
+    --terminal-hover: #5a1600
+;
+    --status-color: #ffe066
+;
+    --alert-color: #ff1744
+;
+    --text-filled: #fff3e0
+;
+}
+html[data-theme="rose"], body[data-theme="rose"] {
+    --bg-color: #120008
+;
+    --terminal-color: #fb7185
+;      /* ROSA TERMINAL */
+    --terminal-dark: #3b0010
+;
+    --terminal-hover: #5a0018
+;
+    --status-color: #fecdd3
+;
+    --alert-color: #f43f5e
+;
+    --text-filled: #fff1f2
+;
+}
+html[data-theme="gold"], body[data-theme="gold"] {
+    --bg-color: #0d0900
+;
+    --terminal-color: #ffd700
+;      /* DOURADO MAINFRAME */
+    --terminal-dark: #4a3600
+;
+    --terminal-hover: #6b4d00
+;
+    --status-color: #fff7ad
+;
+    --alert-color: #ef4444
+;
+    --text-filled: #fff8dc
+;
+}
+html[data-theme="terminal-plus"], body[data-theme="terminal-plus"] {
+    --bg-color: #07111f
+;
+    --terminal-color: #22c55e
+;      /* VERDE PLUS MODERNO */
+    --terminal-dark: #052e16
+;
+    --terminal-hover: #166534
+;
+    --status-color: #a7f3d0
+;
+    --alert-color: #f87171
+;
+    --text-filled: #dcfce7
+;
+}
+html[data-theme="deep-sea"], body[data-theme="deep-sea"] {
+    --bg-color: #00151f
+;
+    --terminal-color: #2dd4bf
+;      /* AZUL MAR PROFUNDO */
+    --terminal-dark: #042f2e
+;
+    --terminal-hover: #0f766e
+;
+    --status-color: #ccfbf1
+;
+    --alert-color: #fb7185
+;
+    --text-filled: #ecfeff
+;
+}
+html[data-theme="purple-rain"], body[data-theme="purple-rain"] {
+    --bg-color: #09001f
+;
+    --terminal-color: #a855f7
+;      /* CHUVA ROXA */
+    --terminal-dark: #3b0764
+;
+    --terminal-hover: #6b21a8
+;
+    --status-color: #f0abfc
+;
+    --alert-color: #facc15
+;
+    --text-filled: #faf5ff
+;
+}
+
+@keyframes flicker { 0% { opacity: 0.98
+; } 50% { opacity: 1
+; } 100% { opacity: 0.99
+; } }
+
+* { box-sizing: border-box
+; font-family: 'Courier New', Courier, monospace
+; text-transform: uppercase
+; }
+body {
+    background-color: var(--bg-color)
+; color: var(--terminal-color)
+;
+    padding: 15px
+; margin: 0
+; animation: flicker 0.15s infinite
+;
+    overflow-x: hidden
+; transition: background-color 0.2s, color 0.2s
+;
+    padding-bottom: 90px
+; 
+}
+body::before {
+    content: " "
+; display: block
+; position: fixed
+; top: 0
+; left: 0
+; bottom: 0
+; right: 0
+;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, var(--scanline-opacity)) 50%)
+;
+    z-index: 99999
+; pointer-events: none
+; background-size: 100% 4px
+;
+}
+.container {
+    max-width: 1300px
+; margin: auto
+; border: 2px solid var(--terminal-color)
+;
+    padding: 15px
+; background-color: #000000
+; box-shadow: 0 0 15px var(--terminal-dark)
+;
+}
+#telaLogin {
+    max-width: 450px
+; margin: 100px auto
+; border: 2px solid var(--terminal-color)
+;
+    padding: 25px
+; background: #000
+; box-shadow: 0 0 20px var(--terminal-dark)
+;
+}
+.sys-header { display: flex
+; justify-content: space-between
+; border-bottom: 2px double var(--terminal-color)
+; padding-bottom: 5px
+; font-size: 13px
+; margin-bottom: 15px
+; }
+h1 { text-align: center
+; margin: 10px 0 20px 0
+; font-size: 20px
+; letter-spacing: 2px
+; background-color: var(--terminal-dark)
+; color: var(--terminal-color)
+; padding: 5px
+; }
+.painel { border: 1px solid var(--terminal-color)
+; padding: 15px
+; margin-bottom: 15px
+; position: relative
+; background: #000
+; }
+.painel-titulo { position: absolute
+; top: -10px
+; left: 15px
+; background: #000
+; padding: 0 10px
+; font-size: 13px
+; font-weight: bold
+; }
+.aba-conteudo { display: none
+; }
+.aba-conteudo.ativa { display: block
+; }
+
+/* Grids */
+.grid-menu { display: flex
+; gap: 8px
+; flex-wrap: wrap
+; margin-bottom: 15px
+; border-bottom: 1px solid var(--terminal-color)
+; padding-bottom: 10px
+; }
+.grid-inputs { display: grid
+; grid-template-columns: 1fr 1fr 1fr 1fr
+; gap: 15px
+; }
+.grid-inputs-linha2 { display: grid
+; grid-template-columns: 1fr 3fr
+; gap: 15px
+; margin-top: 15px
+; }
+.grid-relatorios { display: grid
+; grid-template-columns: 1fr 1fr 1fr
+; gap: 15px
+; text-align: center
+; }
+.campo-grupo { display: flex
+; flex-direction: column
+; position: relative
+; }
+.campo-com-trava { display: flex
+; gap: 4px
+; }
+.campo-com-trava input { flex-grow: 1
+; }
+.btn-trava { background: #000
+; border: 1px dashed var(--terminal-color)
+; color: var(--terminal-color)
+; font-size: 12px
+; cursor: pointer
+; padding: 0 8px
+; }
+.btn-trava.travado { background: var(--terminal-dark)
+; color: var(--status-color)
+; border-style: solid
+; }
+label { font-size: 12px
+; margin-bottom: 4px
+; font-weight: bold
+; }
+input, select {
+    background: #000
+; border: 1px solid var(--terminal-color)
+; color: var(--text-filled)
+;
+    padding: 8px
+; font-size: 14px
+; font-family: 'Courier New', monospace
+;
+}
+input:placeholder-shown { color: var(--terminal-color)
+; }
+input:focus, select:focus { outline: none
+; background: var(--terminal-dark)
+; }
+button {
+    background: #000
+; border: 1px solid var(--terminal-color)
+; color: var(--terminal-color)
+;
+    padding: 8px 12px
+; cursor: pointer
+; font-size: 12px
+; font-weight: bold
+;
+}
+button:hover, button:focus, button.aba-btn.ativo { background: var(--terminal-color)
+; color: #000
+; }
+table { width: 100%
+; border-collapse: collapse
+; margin-top: 10px
+; }
+th { border: 1px solid var(--terminal-color)
+; padding: 8px
+; background: var(--terminal-dark)
+; text-align: left
+; font-size: 12px
+; color: var(--terminal-color)
+; }
+td { border: 1px solid var(--terminal-color)
+; padding: 6px
+; font-size: 12px
+; color: var(--text-filled)
+; }
+tr:hover { background: var(--terminal-hover)
+; }
+.btn-tabela { padding: 2px 6px
+; font-size: 10px
+; margin-right: 2px
+; }
+.sumario-container { display: flex
+; justify-content: space-between
+; align-items: center
+; border: 1px dashed var(--terminal-color)
+; padding: 10px
+; margin-top: 15px
+; }
+
+/* Consulta Códigos de Receita RFB */
+.resultado-receita-card { border: 1px solid var(--terminal-color)
+; background: var(--terminal-dark)
+; padding: 10px
+; margin-bottom: 10px
+; }
+.resultado-receita-titulo { color: var(--status-color)
+; font-weight: bold
+; font-size: 13px
+; }
+.resultado-receita-nome { color: var(--text-filled)
+; margin-top: 6px
+; font-weight: bold
+; }
+.resultado-receita-meta { font-size: 11px
+; color: var(--text-filled)
+; margin-top: 6px
+; }
+.resultado-receita-fundamento { border-left: 3px solid var(--status-color)
+; padding: 6px 8px
+; margin-top: 8px
+; font-size: 11px
+; white-space: pre-wrap
+; }
+
+/* Contas Contábeis */
+.status-contas-contabeis { border: 1px dashed var(--terminal-color)
+; background: var(--terminal-dark)
+; padding: 10px
+; margin: 15px 0
+; color: var(--status-color)
+; }
+
+/* ================= RODAPÉ MESTRE FIXO ================= */
+.rodape-fixo-container {
+    position: fixed
+; bottom: 0
+; left: 0
+; width: 100%
+;
+    background-color: var(--bg-color)
+; padding: 0 15px 10px 15px
+;
+    z-index: 9998
+; box-shadow: 0 -10px 20px var(--bg-color)
+;
+}
+.status-bar { 
+    background-color: var(--terminal-dark)
+; border: 1px solid var(--terminal-color)
+; 
+    padding: 8px
+; margin-top: 0
+; color: var(--status-color)
+; font-size: 12px
+; 
+}
+.menu-atalhos { 
+    display: flex
+; justify-content: space-between
+; flex-wrap: wrap
+; 
+    background: #000
+; border: 1px solid var(--terminal-color)
+; 
+    padding: 8px
+; margin-top: 5px
+; font-size: 11px
+; 
+}
+.atalho-item span { background: var(--terminal-color)
+; color: #000
+; padding: 0 3px
+; font-weight: bold
+; }
+.rodape-assinatura { text-align: right
+; font-weight: bold
+; color: var(--status-color)
+; letter-spacing: 1px
+; }
+
+/* Filtro de Empresas */
+.filtro-regime { display: flex
+; gap: 10px
+; margin-bottom: 15px
+; background: var(--terminal-dark)
+; padding: 8px
+; border: 1px solid var(--terminal-color)
+; }
+.btn-selecionar { background: transparent
+; border: 1px dashed var(--terminal-color)
+; color: var(--terminal-color)
+; }
+.btn-selecionar:hover { background: var(--terminal-color)
+; color: #000
+; }
+
+/* Modais */
+.cobol-modal {
+    display: none
+; position: fixed
+; top: 50%
+; left: 50%
+; transform: translate(-50%, -50%)
+;
+    width: 480px
+; background: #000
+; border: 2px solid var(--terminal-color)
+; padding: 20px
+;
+    z-index: 10000
+; box-shadow: 0 0 30px #000
+;
+}
+.cobol-modal-overlay {
+    display: none
+; position: fixed
+; top: 0
+; left: 0
+; width: 100%
+; height: 100%
+;
+    background: rgba(0,0,0,0.8)
+; z-index: 9999
+;
+}
+
+/* ================= CONFIGURAÇÃO ESPECÍFICA PARA IMPRESSÃO DE PDF ================= */
+@media print {
+    body { background: #fff !important
+; color: #000 !important
+; padding: 0
+; }
+    body::before { display: none !important
+; }
+    .container { border: none !important
+; box-shadow: none !important
+; background: #fff !important
+; max-width: 100% !important
+; }
+    .grid-menu, .busca-container, .rodape-fixo-container, .botoes-container, th:last-child, td:last-child, .painel-titulo, .filtro-regime, #aba-config, #aba-usuarios, #aba-empresa, #aba-consulta, #aba-contas-contabeis {
+        display: none !important
+;
+    }
+    .aba-conteudo { display: none !important
+; }
+    #aba-lancamentos, #aba-relatorios { display: block !important
+; }
+    .painel { border: 1px solid #000 !important
+; background: #fff !important
+; color: #000 !important
+; margin-bottom: 20px
+; page-break-inside: avoid
+; }
+    table { width: 100% !important
+; border-collapse: collapse !important
+; }
+    th { background: #e2e8f0 !important
+; color: #000 !important
+; border: 1px solid #000 !important
+; }
+    td { color: #000 !important
+; border: 1px solid #000 !important
+; }
+    .sys-header { border-bottom: 2px solid #000 !important
+; color: #000 !important
+; }
+    #total, #rel_maior, #rel_menor, #rel_media { color: #000 !important
+; }
+}
+</style>
+</head>
+<body>
+
+<div class="cobol-modal-overlay" id="modalOverlay"></div>
+<div class="cobol-modal" id="cobolModal">
+    <div style="font-weight:bold
+; text-align:center
+; margin-bottom:10px
+; border-bottom:1px solid
+;" id="modalTitulo">SISTEMA</div>
+    <div id="modalTexto" style="white-space: pre-wrap
+;">MENSAGEM</div>
+    <div style="text-align:right
+; margin-top:15px
+;">
+        <button id="modalBtnOk" style="margin-right: 5px
+;">[ ENTER ] OK</button>
+        <button id="modalBtnCancela">[ ESC ] CANCELAR</button>
+    </div>
+</div>
+
+<div id="telaLogin">
+    <div class="sys-header"><div>SYS: SYSTEC Contábil</div><div>RESTRITO</div></div>
+    <h1>▓▒░ ACESSO SECURITY ░▒▓</h1>
+    <div class="campo-grupo" style="margin-bottom:10px
+;">
+        <label>USUÁRIO:</label>
+        <input type="text" id="login_usuario" autocomplete="off" autofocus>
+    </div>
+    <div class="campo-grupo" style="margin-bottom:15px
+;">
+        <label>SENHA:</label>
+        <input type="password" id="login_senha">
+    </div>
+    <button style="width:100%" onclick="autenticarSistema()">[ ENTER ] ACESSAR MAINFRAME</button>
+    <div id="loginStatus" style="color:var(--alert-color)
+; margin-top:15px
+; text-align:center
+; font-size:11px
+;"></div>
+</div>
+
+<div class="container" id="sistemaPrincipal" style="display:none
+;">
+    <div class="sys-header">
+        <div>EMPRESA EM OPERAÇÃO: <span id="lblEmpresa" style="color:var(--status-color)
+; font-weight:bold
+;">NENHUMA SELECIONADA</span></div>
+        <div>CNPJ: <span id="lblCnpj">-</span></div>
+        <div>OPERADOR: <span id="lblUsuario">AMAURY</span></div>
+        <div id="sysClock">00/00/0000 00:00:00</div>
+    </div>
+
+    <div class="grid-menu">
+        <button class="aba-btn" onclick="mudarAba('empresa')">M1-SELECIONAR EMPRESA</button>
+        <button class="aba-btn ativo" id="btnAbaLancamentos" onclick="mudarAba('lancamentos')">M2-LANÇAMENTOS</button>
+        <button class="aba-btn" onclick="mudarAba('relatorios')">M3-VISUALIZAR RELATÓRIOS</button>
+        <button class="aba-btn" onclick="mudarAba('usuarios')">M4-CAD. OPERADORES</button>
+        <button class="aba-btn" onclick="mudarAba('config')">M5-CONFIGURAÇÕES & TEMAS</button>
+        <button class="aba-btn" onclick="mudarAba('consulta')">M6-CONSULTA DADOS E IMPORTA EXCEL (.XLS/.XLSX)</button>
+        <button class="aba-btn" id="btnAbaContasContabeisExcel" onclick="mudarAba('importar-contas')">M6B-IMPORTAR CONTAS EXCEL</button>
+        <button class="aba-btn" id="btnAbaConsultaReceitaExterna" onclick="mudarAba('consulta-receita-externa')">M7-CONSULTA CÓD. RECEITA</button>
+        <button class="aba-btn" id="btnAbaContasContabeis" onclick="mudarAba('contas-contabeis')">M8-CONTAS CONTÁBEIS</button>
+    </div>
+
+    <div id="aba-empresa" class="aba-conteudo">
+        <div class="painel">
+            <div class="painel-titulo">BANCO DE DADOS EM MEMÓRIA - REGISTRO DE EMPRESAS</div>
+            <p style="font-size:11px
+;">CLIQUE EM UMA EMPRESA PARA ASSUMIR O CONTROLE E VINCULAR OS LANÇAMENTOS DO MAINFRAME A ELA.</p>
+            
+            <div class="filtro-regime">
+                <button onclick="filtrarEmpresas('TODAS')">TODAS</button>
+                <button onclick="filtrarEmpresas('LUCRO REAL')">LUCRO REAL (0)</button>
+                <button onclick="filtrarEmpresas('LUCRO PRESUMIDO')">LUCRO PRESUMIDO (0)</button>
+                <button onclick="filtrarEmpresas('SIMPLES NACIONAL')">SIMPLES NACIONAL (0)</button>
+            </div>
+
+            <div class="botoes-container" style="margin-top:15px
+;">
+                <button onclick="document.getElementById('inputExcelEmpresas').click()">IMPORTAR EMPRESAS EXCEL (.XLS / .XLSX)</button>
+                <input type="file" id="inputExcelEmpresas" style="display:none
+;" accept=".xlsx, .xls" onchange="importarEmpresasExcel(event)">
+                <button onclick="baixarModeloEmpresasExcel()">BAIXAR MODELO EXEMPLO</button>
+            </div>
+            <p style="font-size:11px
+; margin-top:10px
+;">MODELO DE IMPORTAÇÃO: COLUNAS CNPJ, RAZÃO SOCIAL / NOME, REGIME E CONTADOR. ARQUIVOS .XLS E .XLSX SÃO ACEITOS.</p>
+
+            <div style="max-height: 400px
+; overflow-y: auto
+; border: 1px solid var(--terminal-color)
+;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CNPJ</th><th>RAZÃO SOCIAL / NOME</th><th>REGIME</th><th>CONTADOR</th><th>AÇÃO</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaEmpresasMestre"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="aba-lancamentos" class="aba-conteudo ativa">
+        <div class="painel">
+            <div class="painel-titulo" id="formularioTitulo">ENTRADA DE ESCRITURAÇÃO CONTÁBIL</div>
+            <div class="grid-inputs">
+                <div class="campo-grupo"><label>DATA LANCTO.</label><input type="date" id="data"></div>
+                <div class="campo-grupo">
+                    <label>CONTA DÉBITO</label>
+                    <div class="campo-com-trava">
+                        <input type="text" id="conta_debito" placeholder="1.01.01.001">
+                        <button class="btn-trava" id="trava_debito" onclick="alternarTrava('conta_debito')" title="Fixar valor">🔓</button>
+                    </div>
+                </div>
+                <div class="campo-grupo">
+                    <label>CONTA CRÉDITO</label>
+                    <div class="campo-com-trava">
+                        <input type="text" id="conta_credito" placeholder="2.01.03.005">
+                        <button class="btn-trava" id="trava_credito" onclick="alternarTrava('conta_credito')" title="Fixar valor">🔓</button>
+                    </div>
+                </div>
+                <div class="campo-grupo"><label>VALOR REAL (R$)</label><input type="text" id="valor_mascara" placeholder="R$ 0,00"><input type="hidden" id="valor"></div>
+            </div>
+            <div class="grid-inputs-linha2">
+                <div class="campo-grupo">
+                    <label>CÓD. HIST.</label>
+                    <div class="campo-com-trava">
+                        <input type="number" id="cod_hist" placeholder="100">
+                        <button class="btn-trava" id="trava_cod_hist" onclick="alternarTrava('cod_hist')" title="Fixar valor">🔓</button>
+                    </div>
+                </div>
+                <div class="campo-grupo">
+                    <label>HISTÓRICO DESCRITIVO</label>
+                    <div class="campo-com-trava">
+                        <input type="text" id="historico" placeholder="DOCUMENTO FISCAL REF..." maxlength="70">
+                        <button class="btn-trava" id="trava_historico" onclick="alternarTrava('historico')" title="Fixar valor">🔓</button>
+                    </div>
+                </div>
+            </div>
+            <div class="botoes-container" style="margin-top:15px
+;">
+                <button id="btnSalvar" onclick="salvarConta()">[F2] CONFIRMAR REGISTRO</button>
+                <button onclick="limparFormulario()">[ESC] CANCELAR</button>
+                <button onclick="zerarLancamentos()" style="border-color:var(--alert-color)
+; color:var(--alert-color)
+;">ZERA LANÇAMENTOS</button>
+            </div>
+        </div>
+
+        <div class="busca-container" style="margin-bottom: 10px
+;">
+            <label>[F4] PROCURAR POR FILTRO REAL NO BANCO:</label>
+            <input type="text" id="busca" style="width: 100%
+; margin-top: 5px
+;" placeholder="DIGITE HISTÓRICO, RAZÃO SOCIAL OU CNPJ PARA FILTRAR AS LINHAS...">
+        </div>
+
+        <div style="max-height: 350px
+; overflow-y: auto
+; border: 1px solid var(--terminal-color)
+;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>EMPRESA ALOCADA</th><th>DATA</th><th>DÉBITO</th><th>CRÉDITO</th><th>VALOR</th><th>CÓD.</th><th>HISTÓRICO COMPLETO</th><th class="col-acao">AÇÕES</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela"></tbody>
+            </table>
+        </div>
+        <div class="sumario-container">
+            <div id="contador_registros">TOTAL DE LOTES: 0</div>
+            <div class="total" id="total" style="font-weight: bold
+; color: var(--status-color)
+;">TOTAL EM CONTA: R$ 0,00</div>
+        </div>
+    </div>
+
+    <div id="aba-relatorios" class="aba-conteudo">
+        <div class="painel" style="border-style:dashed
+;">
+            <div class="painel-titulo">📊 LIVRO DIÁRIO & DEMONSTRATIVO DE SALDOS</div>
+            <div class="grid-relatorios">
+                <div class="campo-grupo"><label>MAIOR ASSENTO</label><div id="rel_maior" style="font-size:20px
+; font-weight:bold
+; color:var(--text-filled)
+;">R$ 0,00</div></div>
+                <div class="campo-grupo"><label>MENOR ASSENTO</label><div id="rel_menor" style="font-size:20px
+; font-weight:bold
+; color:var(--text-filled)
+;">R$ 0,00</div></div>
+                <div class="campo-grupo"><label>VALOR MÉDIO EM CONTA</label><div id="rel_media" style="font-size:20px
+; font-weight:bold
+; color:var(--text-filled)
+;">R$ 0,00</div></div>
+            </div>
+        </div>
+        <div class="botoes-container" style="display: flex
+; gap: 10px
+;">
+            <button onclick="window.print()" style="font-size: 13px
+; padding: 10px 15px
+;">[F7] EMITIR EXTRATO EM PDF</button>
+            <button onclick="gerarRelatorioTxt()" style="font-size: 13px
+; padding: 10px 15px
+; border-color: #ffff33
+; color: #ffff33
+;">[F8] EMITIR RELATÓRIO EM TXT</button>
+            <button onclick="exportarExcel()" style="font-size: 13px
+; padding: 10px 15px
+; border-color: var(--terminal-color)
+; color: var(--terminal-color)
+;">📊 EXPORTAR PLANILHA EXCEL (.XLSX)</button>
+        </div>
+    </div>
+
+    <div id="aba-usuarios" class="aba-conteudo">
+        <div class="painel">
+            <div class="painel-titulo">CONTROLE DE OPERADORES INTEGRADOS</div>
+            <table style="margin-bottom:15px
+;">
+                <thead><tr><th>OPERADOR</th><th>NÍVEL</th><th>STATUS</th></tr></thead>
+                <tbody id="tabelaUsuarios"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="aba-config" class="aba-conteudo">
+        <div class="painel">
+            <div class="painel-titulo">🎨 PALETA DE CORES E SELEÇÃO DE TEMA</div>
+            <p style="font-size:12px
+; line-height: 1.5
+;">SELECIONE O PRESET VISUAL PARA O MONITOR OU PRESSIONE <kbd style="background:var(--terminal-dark)
+; padding: 2px 4px
+;">F9</kbd> A QUALQUER MOMENTO EM SUA OPERAÇÃO.</p>
+            <div class="grid-inputs" style="grid-template-columns: 2fr 1fr
+; gap:10px
+; margin-top: 10px
+;">
+                <select id="selTemaManual" onchange="definirTemaManual(this.value)">
+                    <option value="dominio-blue">AZUL FILTRADO (ESTILO DOMÍNIO)</option>
+                    <option value="green">VERDE FÓSFORO CRT</option>
+                    <option value="amber">ÂMBAR IBM CLASSIC</option>
+                    <option value="as400-blue">AZUL COBALTO AS400</option>
+                    <option value="industrial-gray">CINZA INDUSTRIAL ALTA DENSIDADE</option>
+                    <option value="white-fosforo">FÓSFORO BRANCO COMPAQ</option>
+                    <option value="cyber">CYBERPUNK NEON RED</option>
+                    <option value="violet">VIOLETA SYNTHWAVE</option>
+                    <option value="matrix">MATRIX DIGITAL RAIN</option>
+                    <option value="ice">AZUL GELO</option>
+                    <option value="fire">LARANJA FOGO</option>
+                    <option value="rose">ROSA TERMINAL</option>
+                    <option value="gold">DOURADO MAINFRAME</option>
+                    <option value="terminal-plus">VERDE PLUS MODERNO</option>
+                    <option value="deep-sea">AZUL MAR PROFUNDO</option>
+                    <option value="purple-rain">CHUVA ROXA</option>
+                </select>
+                <button onclick="alternarTema()">[F9] ALTERNAR</button>
+            </div>
+        </div>
+
+        <div class="painel">
+            <div class="painel-titulo">📥 INTEGRAÇÃO E IMPORTAÇÃO COMPLETA EXCEL</div>
+            <p style="font-size:12px
+; line-height: 1.5
+;">ALIMENTE O BANCO DE DADOS CARREGANDO DIRETAMENTE ARQUIVOS DO EXCEL. O SISTEMA SALVA AUTOMATICAMENTE NO CÓDIGO E MEMÓRIA CONTÍNUA.</p>
+            <div class="botoes-container" style="margin-top: 15px
+;">
+                <button onclick="document.getElementById('inputExcelFile').click()" style="border-color:var(--status-color)
+; color:var(--status-color)
+; font-size: 14px
+; padding: 10px 20px
+;">📥 INTEGRAR ARQUIVO EXCEL (.XLSX / .XLS)</button>
+                <input type="file" id="inputExcelFile" style="display:none
+;" accept=".xlsx, .xls" onchange="importarExcel(event)">
+            </div>
+        </div>
+
+        <div class="painel">
+            <div class="painel-titulo">ARQUIVAMENTO CONTÁBIL & BACKUP CONFIGS</div>
+            <p style="font-size:12px
+;">FAÇA BACKUPS EM ARQUIVOS TEXTO DE SEGURANÇA PARA INTEGRALIZAÇÃO DE SISTEMAS LEGADOS.</p>
+            <div class="botoes-container">
+                <button onclick="gerarBackup()">📥 GERAR ARQUIVO DE BACKUP TXT</button>
+                <button onclick="document.getElementById('inputBackupFile').click()">📤 RESTAURAR BACKUP COMPLETO</button>
+                <input type="file" id="inputBackupFile" style="display:none
+;" onchange="recuperarBackup(event)">
+            </div>
+        </div>
+
+        <div class="painel">
+            <div class="painel-titulo">SISTEMA MONITOR CRT</div>
+            <label>OPACIDADE DO SCANLINE RETRÔ:</label>
+            <select id="selScanline" onchange="mudarScanline(this.value)" style="margin-top: 5px
+;">
+                <option value="0.25">PADRÃO (25%)</option>
+                <option value="0.50">FORTE (50%)</option>
+                <option value="0.00">DESATIVADO (0%)</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="aba-consulta" class="aba-conteudo">
+        <div class="painel">
+            <div class="painel-titulo">CÓDIGOS DE RECEITA</div>
+            <div class="grid-inputs" style="grid-template-columns: 1fr 3fr 1fr
+; margin-bottom:15px
+;">
+                <div class="campo-grupo">
+                    <label>CÓDIGO</label>
+                    <input type="text" id="codigoReceita" placeholder="1001">
+                </div>
+                <div class="campo-grupo">
+                    <label>DESCRIÇÃO</label>
+                    <input type="text" id="descricaoReceita" placeholder="RECEITA DE VENDAS...">
+                </div>
+                <div class="campo-grupo">
+                    <label>CLASSIFICAÇÃO</label>
+                    <select id="classificacaoReceita">
+                        <option value="RECEITA OPERACIONAL">RECEITA OPERACIONAL</option>
+                        <option value="RECEITA FINANCEIRA">RECEITA FINANCEIRA</option>
+                        <option value="DEDUCAO DA RECEITA">DEDUÇÃO DA RECEITA</option>
+                        <option value="OUTROS">OUTROS</option>
+                    </select>
+                </div>
+            </div>
+            <div class="botoes-container" style="margin-bottom:15px
+;">
+                <button id="btnSalvarCodigoReceita" onclick="salvarCodigoReceita()">[F2] GRAVAR CÓDIGO</button>
+                <button onclick="limparCodigoReceita()">[ESC] LIMPAR</button>
+            </div>
+            <div class="grid-inputs" style="grid-template-columns: 3fr 1fr
+; margin-bottom:15px
+;">
+                <div class="campo-grupo">
+                    <label>FILTRAR CÓDIGOS DE RECEITA</label>
+                    <input type="text" id="buscaCodigoReceita" placeholder="DIGITE CÓDIGO, DESCRIÇÃO OU CLASSIFICAÇÃO..." onkeyup="atualizarTabelaCodigosReceita()">
+                </div>
+                <div class="campo-grupo">
+                    <label>TOTAL</label>
+                    <input type="text" id="totalCodigosReceita" readonly value="0">
+                </div>
+            </div>
+            <div style="max-height: 320px
+; overflow-y: auto
+;">
+                <table id="tabelaCodigosReceita">
+                    <thead><tr><th>CÓDIGO</th><th>DESCRIÇÃO</th><th>CLASSIFICAÇÃO</th><th>AÇÕES</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="painel">
+            <div class="painel-titulo">CONSULTA DE HISTÓRICOS CONTÁBEIS</div>
+            <div class="grid-inputs" style="grid-template-columns: 1fr 3fr 1fr
+; margin-bottom:15px
+;">
+                <div class="campo-grupo">
+                    <label>CÓD. HIST.</label>
+                    <input type="number" id="consultaHistCodigo" placeholder="100" onkeyup="atualizarConsultaHistoricos()">
+                </div>
+                <div class="campo-grupo">
+                    <label>DESCRIÇÃO / HISTÓRICO</label>
+                    <input type="text" id="consultaHistDescricao" placeholder="DIGITE PARTE DA DESCRIÇÃO DO HISTÓRICO..." onkeyup="atualizarConsultaHistoricos()">
+                </div>
+                <div class="campo-grupo">
+                    <label>TOTAL</label>
+                    <input type="text" id="consultaHistTotal" readonly value="0">
+                </div>
+            </div>
+            <div class="botoes-container" style="margin-bottom:15px
+;">
+                <button onclick="limparConsultaHistoricos()">[ESC] LIMPAR FILTRO</button>
+            </div>
+            <div style="max-height: 320px
+; overflow-y: auto
+;">
+                <table id="tabelaConsultaHistoricos">
+                    <thead><tr><th>EMPRESA</th><th>CNPJ</th><th>DATA</th><th>CÓD.</th><th>HISTÓRICO / DESCRIÇÃO</th><th>VALOR</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div style="height:12px
+;"></div>
+            <div style="border:1px dashed var(--terminal-color)
+; padding:8px
+; margin-top:10px
+;">
+                <div style="font-weight:bold
+; margin-bottom:8px
+;">CATÁLOGO PADRÃO DE HISTÓRICOS CONTÁBEIS</div>
+                <div style="max-height: 360px
+; overflow-y: auto
+;">
+                    <table id="tabelaCatalogoHistoricos">
+                        <thead><tr><th>CÓDIGO</th><th>DESCRIÇÃO</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="painel">
+            <div class="painel-titulo">🔍 CONSULTA E EXPLORAÇÃO DE DADOS (IMPORTAÇÃO RÁPIDA)</div>
+            <p style="font-size:12px
+; margin-bottom:15px
+;">IMPORTE QUALQUER PLANILHA EXCEL (.XLS OU .XLSX) PARA CONSULTA INSTANTÂNEA. O SISTEMA LERÁ A PRIMEIRA ABA E CARREGARÁ OS DADOS NA TABELA ABAIXO.</p>
+            
+            <button onclick="document.getElementById('inputExcelConsulta').click()">📥 IMPORTAR QUALQUER EXCEL (.XLS / .XLSX) PARA CONSULTA</button>
+            <input type="file" id="inputExcelConsulta" style="display:none
+;" accept=".xlsx, .xls" onchange="importarParaConsulta(event)">
+            
+            <div style="margin-top:20px
+;">
+                <label>FILTRAR CONSULTA:</label>
+                <input type="text" id="buscaConsulta" style="width:100%" placeholder="DIGITE O TERMO PARA FILTRAR NA CONSULTA..." onkeyup="atualizarTabelaConsulta()">
+            </div>
+        </div>
+
+<div class="painel">
+            <div style="max-height: 400px
+; overflow-y: auto
+; border: 1px solid var(--terminal-color)
+; ">
+                <table id="tabelaConsulta">
+                    <thead><tr id="headConsulta"><th>DADOS IMPORTADOS</th></tr></thead>
+                    <tbody><tr><td>AGUARDANDO IMPORTAÇÃO...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="aba-importar-contas" class="aba-conteudo">
+        <div class="painel">
+            <div class="painel-titulo">M6 - IMPORTAÇÃO DE CONTAS CONTÁBEIS POR EXCEL</div>
+            <p style="font-size:12px
+; line-height: 1.5
+; margin-bottom: 15px
+; ">
+                IMPORTAR PLANILHA EXCEL (.XLS/.XLSX) COM AS CONTAS CONTÁBEIS. O SISTEMA SALVA AUTOMATICAMENTE NO CÓDIGO E PERMITE CONSULTA IMEDIATA.
+            </p>
+            <div class="botoes-container" style="margin-top:15px
+; margin-bottom:15px
+; ">
+                <button onclick="document.getElementById('inputExcelContas').click()">📥 IMPORTAR EXCEL CONTAS CONTÁBEIS</button>
+                <input type="file" id="inputExcelContas" style="display:none
+; " accept=".xlsx, .xls" onchange="importarContasExcel(event)">
+                <button onclick="baixarModeloContasExcel()">📄 BAIXAR MODELO EXEMPLO</button>
+            </div>
+            <p style="font-size:11px
+; color:var(--status-color)
+; margin-bottom:10px
+; ">MODELO: COLUNAS CÓDIGO, NOME, CATEGORIA (ATIVO/PASSIVO/DESPESA/RECEITA).</p>
+            <div id="statusImportacaoContas" class="status-contas-contabeis">PRONTO PARA IMPORTAÇÃO.</div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <div id="aba-consulta-receita-externa" class="aba-conteudo">
+        <div class="painel">
+            <div class="painel-titulo">BUSCA CÓDIGOS DE RECEITA NA RFB</div>
+            <p style="font-size:12px
+; line-height: 1.5
+; margin-bottom: 15px
+;">
+                DIGITE O CÓDIGO OU TERMO DESEJADO PARA CONSULTAR DIRETAMENTE A BASE PÚBLICA DO SIEF RECEITAS DA RECEITA FEDERAL DO BRASIL.
+            </p>
+            <div class="campo-grupo" style="margin-bottom:15px
+;">
+                <label>CÓDIGO / TERMO DE BUSCA:</label>
+                <input type="text" id="inputBuscaReceitaExterna" placeholder="EX: 0013, IRRF, PIS..." onkeydown="if(event.key === 'Enter') buscarReceitaExterna()">
+            </div>
+            <div class="botoes-container">
+                <button onclick="buscarReceitaExterna()">[ ENTER ] CONSULTAR DENTRO DO SISTEMA</button>
+                <button onclick="limparConsultaReceitaExterna()">[ ESC ] LIMPAR</button>
+            </div>
+            <div id="resultadoConsultaReceitaExterna" style="margin-top:20px
+;"></div>
+            <p style="font-size:11px
+; margin-top:15px
+; color:var(--status-color)
+;">
+                <span style="font-weight:bold
+;">FONTE:</span> SIEF RECEITAS - CÓDIGOS DE RECEITA DE TRIBUTOS E CONTRIBUIÇÕES DARF E DJE.
+            </p>
+        </div>
+    </div>
+
+    <div id="aba-contas-contabeis" class="aba-conteudo">
+        <div class="painel">
+            <div class="painel-titulo">M8 - CONTAS CONTÁBEIS</div>
+            <p style="font-size:12px
+; line-height: 1.5
+;">
+                IMPORTE UM PDF COM O PLANO OU RELATÓRIO DE CONTAS CONTÁBEIS. O SISTEMA VAI EXTRAIR O TEXTO, IDENTIFICAR CÓDIGO E NOME DA CONTA, SALVAR EM MEMÓRIA E PERMITIR CONSULTA IMEDIATA.
+            </p>
+            <div class="botoes-container" style="margin-top:15px
+;">
+                <button onclick="document.getElementById('inputPdfContasContabeis').click()">IMPORTAR PDF COM CONTAS CONTÁBEIS</button>
+                <input type="file" id="inputPdfContasContabeis" style="display:none
+;" accept=".pdf,application/pdf" onchange="importarContasContabeisPdf(event)">
+                <button onclick="limparContasContabeis()">LIMPAR CONTAS</button>
+            </div>
+            <div class="campo-grupo" style="margin-top:15px
+;">
+                <label>CONSULTAR CONTA:</label>
+                <input type="text" id="buscaContaContabil" placeholder="DIGITE CÓDIGO, NOME OU NATUREZA DA CONTA..." onkeyup="filtrarContasContabeis()">
+            </div>
+            <div id="statusContasContabeis" class="status-contas-contabeis">NENHUMA CONTA CONTÁBIL IMPORTADA.</div>
+            <div style="max-height: 520px
+; overflow-y: auto
+; border: 1px solid var(--terminal-color)
+;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CONTA</th>
+                            <th>DESCRIÇÃO</th>
+                            <th>CATEGORIA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaContasContabeis"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="rodape-fixo-container">
+        <div class="status-bar" id="status">SISTEMA INICIALIZADO. PRONTO PARA USO.</div>
+        <div class="menu-atalhos">
+            <div class="atalho-item"><span>ENTER</span> SEGUINTE</div>
+            <div class="atalho-item"><span>F2</span> GRAVAR</div>
+            <div class="atalho-item"><span>F4</span> PESQUISAR</div>
+            <div class="atalho-item"><span>F7</span> EXTRATO PDF</div>
+            <div class="atalho-item"><span>F8</span> RELATÓRIO TXT</div>
+            <div class="atalho-item"><span>F9</span> ALTERNAR CORES</div>
+            <div class="rodape-assinatura">DESENVOLVIDO POR: SYSTEC AUTOMAÇÃO COMERCIAL</div>
+        </div>
+    </div>
+</div>
+
+<script>
+// BANCO DE DADOS MESTRE DE EMPRESAS
+let BANCO_EMPRESAS = JSON.parse(localStorage.getItem('empresas_mestre_v6')) || [
+    { cnpj: "07.640.029/0001-87", nome: "Bellamari Comercial Ltda - ME", regime: "LUCRO REAL", contador: "Andreia" },
+    { cnpj: "07.640.029/0001-87", nome: "Bellamari Comercial ltda Me", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "21.309.666/0001-04", nome: "Cas Importação e Exportação Eireli [INAPTA]", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "53.726.006/0001-07", nome: "Coimbra Guindastes Eletronica e Hidraulica Lt", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "37.008.355/0001-37", nome: "Futura Produtos Alimenticios Ltda", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "04.816.115/0001-00", nome: "JAF Distribuidora de Bebidas Ltda", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "14.914.851/0001-54", nome: "Luke Fashion Acessorios Ltda", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "11.100.743/0001-50", nome: "Maxim Logistica International Eireli EPP", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "34.937.988/0001-31", nome: "Maxim Logistica Soluções Integradas Ltda", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "09.132.851/0001-62", nome: "Rover Comercio de Exp. Ltda - ME (SANTOS)", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "20.719.576/0001-10", nome: "Stillo World Importação e Exportação Ltda [IN", regime: "LUCRO REAL", contador: "Mairla" },
+    { cnpj: "58.198.268/0001-60", nome: "Associação Beneficiente dos Despa Aduaneiros", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "57.730.087/0001-70", nome: "Associação de Pais e Amigos dos Excepcionais", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "15.800.008/0001-00", nome: "Blomix Locações e Serviços Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "17.927.891/0001-29", nome: "BLX Gestão e Participações Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "40.030.096/0001-55", nome: "Bridge Mesquita Consultoria Empresarial Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "03.579.543/0001-01", nome: "Cadel Transportes e Serviços Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "40.221.859/0001-45", nome: "Cambui Frutas do Brasil Ltda (Bons Negocios)", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "71.550.222/0001-26", nome: "Creche Comunitária Cantinho da Criança", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "26.282.334/0001-99", nome: "Creche Comunitária Cantinho do Radio Clube", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "36.013.454/0001-44", nome: "Dferreira Holding Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "10.454.563/0001-03", nome: "Expertia Tecnologia e Sistemas Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "52.888.959/0001-09", nome: "Figueiredos Restaurante Ltda [SAIU]", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "31.246.862/0001-22", nome: "Gastrobar Arapuka Bufe e Delivery Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "08.084.926/0001-14", nome: "Geoffroy Alain Marie de La Croix de C", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "58.665.892/0001-20", nome: "Hayama Gplog Ltda", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "03.051.922/0001-16", nome: "Heptada Martinista Santos - Tom", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "27.092.066/0001-05", nome: "Hops Couple Cervejas Comercio Atacadista Ltda", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "12.302.515/0001-25", nome: "Instituto Assim Brasil", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "09.330.928/0001-09", nome: "Kazuarina Administração e Part Ltda [SAIU]", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "08.065.172/0001-55", nome: "Lufmore Engenharia Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "07.343.920/0001-51", nome: "Marim Gerenciamento de Residuos Ltda", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "07.343.920/0003-13", nome: "Marim Gerenciamento de Residuos Ltda (Filial)", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "02.711.998/0001-68", nome: "Meridian Express Transportes e Serviços Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "07.725.630/0001-72", nome: "Meridian Shipping Agenciamento e Logistica Lt", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "65.381.831/0001-04", nome: "Nova Energia Eco Ltda", regime: "LUCRO PRESUMIDO", contador: "Andreia" },
+    { cnpj: "58.144.601/0001-58", nome: "Novo Espaço Bar e Restaurante Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "26.967.054/0001-14", nome: "Otto Eireli Me", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "28.310.180/0001-27", nome: "Plamar Tecnologia Maritima Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "22.459.163/0001-70", nome: "Seaport Logistica em Transporte Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "48.680.314/0001-09", nome: "Viela Gastronomia e Arte Ltda", regime: "LUCRO PRESUMIDO", contador: "Mairla" },
+    { cnpj: "10.319.702/0001-96", nome: "367 Participações", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "23.049.237/0001-62", nome: "A. C. Fimiani - Clinica", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "59.359.997/0001-13", nome: "Adega Babilonia Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "34.445.855/0001-48", nome: "Andrea Ferro - Sociedade Individual de Advoca", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "01.243.063/0001-31", nome: "Apolo Marine Reparos Eireli", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "28.129.067/0001-40", nome: "Arapuka Bar e Restaurante Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "04.107.370/0001-83", nome: "Areias Tomino Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "58.614.544/0001-23", nome: "Ativa Serviços Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "42.385.300/0001-86", nome: "Atlas Soluções Subaquaticas Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "24.958.531/0001-50", nome: "B da Costa Silveira Sobrinho Participações Ei", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "38.220.857/0001-90", nome: "Bar e Restaurante da Euclides Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "35.067.831/0001-65", nome: "BTM Guarujá Aluguel De Equipamentos e Com. De", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "11.267.615/0001-03", nome: "CC Praia Grande Aluguel de Equipamentos e Com", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "22.958.025/0001-35", nome: "Cisaoli Restaurante Eireli (Gomez & Chagas)", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "59.522.153/0001-41", nome: "Croix Bistro e Restaurante Ltda", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "04.870.626/0001-00", nome: "Daniela Fernandes Mesquita", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "00.912.230/0001-27", nome: "Famex Assessoria em Comercio Exterior Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "23.440.776/0001-28", nome: "Fisioterapia e Saúde Familia Freitas Ltda Me", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "14.411.396/0001-74", nome: "Freitas & Ridelensky Ltda Me", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "51.396.634/0001-46", nome: "Gab Otica Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "26.657.501/0001-39", nome: "Hera Studio de Pilates Euclides Ltda Me", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "55.937.068/0001-93", nome: "Hideout Door Ltda [SAIU]", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "46.451.727/0001-96", nome: "Hideout Rooftop Ltda", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "18.373.949/0001-00", nome: "IBM São Vicente Aluguel de Equipamentos e Com", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "37.884.919/0001-03", nome: "J Rodrigues Technology Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "35.819.878/0001-38", nome: "Jovem Plus Comercio de Moda Eireli", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "47.337.345/0001-07", nome: "JP Imports Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "24.425.576/0001-69", nome: "JR Ferreira", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "55.036.102/0001-59", nome: "Karina G. Gimenez - Sociedade Individual", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "30.984.846/0001-74", nome: "Karina Pucci Sociedade Individual de Advogado", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "05.115.946/0001-17", nome: "Luciano Cardoso Grãos", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "26.617.145/0001-20", nome: "Marcos Raiser Sociedade de Advogados", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "20.752.538/0001-60", nome: "Mazo Com. De Produtos Industriais Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "05.204.427/0001-25", nome: "Miab Otica Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "35.680.664/0001-23", nome: "Moretti Decor Presentes Ltda", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "50.784.353/0001-06", nome: "Plamar Holds Cleaning Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "37.909.111/0001-25", nome: "Portal Manutenção de Equipamentos e Serviços", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "46.390.974/0001-20", nome: "S2 Santos Aluguel de Equipamentos Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "63.017.406/0001-05", nome: "Sanches Intermediações de Negocios Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "54.009.666/0001-30", nome: "Sea Logistica em Transporte e Agenciamento", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "20.282.920/0001-57", nome: "STW Logistica em Comércio Exterior Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "57.035.133/0001-10", nome: "Sunmarine Holds Cleaning Ltda", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "09.815.525/0001-50", nome: "Tecnosolos Ambiental Ltda", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "11.717.529/0001-47", nome: "Terramar Comercial Ltda - EPP", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "19.295.515/0001-94", nome: "TMG de Lara Eireli (Pet Help Saude Animal)", regime: "SIMPLES NACIONAL", contador: "Andreia" },
+    { cnpj: "22.071.023/0001-20", nome: "Vasconcelos Neto - Sociedade de Advogados", regime: "SIMPLES NACIONAL", contador: "Mairla" },
+    { cnpj: "39.177.583/0001-66", nome: "Vinicius Boucault de Miranda Adega", regime: "SIMPLES NACIONAL", contador: "Mairla" }
+]
+;
+
+let codigosReceita = JSON.parse(localStorage.getItem('codigos_receita_v6')) || [
+    { id: 1, codigo: "1001", descricao: "RECEITA DE VENDAS DE MERCADORIAS", classificacao: "RECEITA OPERACIONAL" },
+    { id: 2, codigo: "2001", descricao: "PRESTACAO DE SERVICOS", classificacao: "RECEITA OPERACIONAL" },
+    { id: 3, codigo: "2101", descricao: "JUROS ATIVOS", classificacao: "RECEITA FINANCEIRA" },
+    { id: 4, codigo: "3001", descricao: "DESCONTOS INCONDICIONAIS CONCEDIDOS", classificacao: "DEDUCAO DA RECEITA" },
+    { id: 5, codigo: "9001", descricao: "OUTRAS RECEITAS", classificacao: "OUTROS" }
+]
+;
+
+let contas = JSON.parse(localStorage.getItem('contas_pagar_v6')) || []
+;
+let empresaSelecionada = JSON.parse(localStorage.getItem('empresa_ativa_v6')) || null
+;
+let idEdicaoEmAndamento = null
+;
+let idEdicaoCodigoReceita = null
+;
+let callbackModal = null
+;
+let sistemaLogado = false
+;
+const HISTORICOS_CONTABEIS_PADRAO = [
+    { codigo: "1", descricao: "ADIANTAMENTO" },
+    { codigo: "2", descricao: "ADIANTAMENTO AO FORNECEDOR #D" },
+    { codigo: "3", descricao: "ADIANTAMENTO DE #C" },
+    { codigo: "4", descricao: "ADIANTAMENTO DE DESPESA DE VIAGEM PARA #D" },
+    { codigo: "5", descricao: "AJUSTE DE EXERCICIOS ANTERIORES REF. #" },
+    { codigo: "6", descricao: "AJUSTE P/REGULARIZACAO" },
+    { codigo: "7", descricao: "ALTERACAO CONTRATUAL" },
+    { codigo: "8", descricao: "AMORTIZACAO" },
+    { codigo: "9", descricao: "AMORTIZACAO DE #D MES #N" },
+    { codigo: "10", descricao: "ANULACAO" },
+    { codigo: "11", descricao: "ANULACAO CONFORME NOTA FISCAL" },
+    { codigo: "12", descricao: "APLICACAO" },
+    { codigo: "13", descricao: "APOLICE Nº #" },
+    { codigo: "14", descricao: "APROPRIACAO" },
+    { codigo: "15", descricao: "APROPRIACAO DE #D MES #N" },
+    { codigo: "16", descricao: "APROPRIACAO REF. AO MES" },
+    { codigo: "17", descricao: "AQUISICAO" },
+    { codigo: "18", descricao: "AQUISICAO CONFORME NOTA FISCAL" },
+    { codigo: "19", descricao: "AQUISICAO CONF. NF.# #C" },
+    { codigo: "20", descricao: "ARREDONDAMENTO/TROCO" },
+    { codigo: "21", descricao: "ATUALIZACAO MONETARIA" },
+    { codigo: "22", descricao: "AUMENTO DE CAPITAL" },
+    { codigo: "23", descricao: "BAIXA" },
+    { codigo: "24", descricao: "BAIXA DE NOTA PROMISSORIA Nº #" },
+    { codigo: "25", descricao: "BONIFICACAO" },
+    { codigo: "26", descricao: "BRINDE CONFORME NF." },
+    { codigo: "27", descricao: "CANCELAMENTO CONF. NF." },
+    { codigo: "28", descricao: "CANCELAMENTO#" },
+    { codigo: "29", descricao: "CAUCAO #" },
+    { codigo: "30", descricao: "CHEQUE COMPENSADO Nº #" },
+    { codigo: "31", descricao: "CHEQUE DEVOLVIDO CONFORME EXTRATO" },
+    { codigo: "32", descricao: "CHEQUE DEVOLVIDO Nº # CONF. #C" },
+    { codigo: "33", descricao: "CHEQUE EMITIDO CONFORME EXTRATO" },
+    { codigo: "34", descricao: "CHEQUE EMITIDO No. #" },
+    { codigo: "35", descricao: "COBRANCA #" },
+    { codigo: "36", descricao: "COMISSAO" },
+    { codigo: "37", descricao: "COMPENSACAO" },
+    { codigo: "38", descricao: "COMPENSACAO REF. #N" },
+    { codigo: "39", descricao: "COMPENSACAO REF. PER/DCOMP" },
+    { codigo: "40", descricao: "COMPLEMENTO #" },
+    { codigo: "41", descricao: "COMPRA #" },
+    { codigo: "42", descricao: "CONF." },
+    { codigo: "43", descricao: "CONF. NOTA FISCAL" },
+    { codigo: "44", descricao: "CONFORME FATURA DE LOCAÇÃO" },
+    { codigo: "45", descricao: "CONHECIMENTO DE TRANSPORTE" },
+    { codigo: "46", descricao: "CONSTITUICAO" },
+    { codigo: "47", descricao: "CONTRATO" },
+    { codigo: "48", descricao: "CONTRIB. INCIDENTE S/FERIAS" },
+    { codigo: "49", descricao: "CONTRIB. INCIDENTE S/PRO LABORE REF." },
+    { codigo: "50", descricao: "CONTRIB. INCIDENTE S/RESCISAO DE CONTRATO DE TRABALHO" },
+    { codigo: "51", descricao: "CONTRIB.INCIDENTE S/FOLHA DE PAGAMENTO DOS EMPREGADOS REF." },
+    { codigo: "52", descricao: "CORRECAO MONETARIA" },
+    { codigo: "53", descricao: "CREDITADO" },
+    { codigo: "54", descricao: "CREDITADO CONFORME EXTRATO" },
+    { codigo: "55", descricao: "CREDITO" },
+    { codigo: "56", descricao: "CREDITO APURADO CONF. RAICMS" },
+    { codigo: "57", descricao: "CREDITO APURADO CONF. RAIPI" },
+    { codigo: "58", descricao: "CREDITO APURADO CONF. RNFSP" },
+    { codigo: "59", descricao: "CREDITO DO ADMINISTRADOR REF." },
+    { codigo: "60", descricao: "CREDITO DO SOCIO REF." },
+    { codigo: "61", descricao: "CREDITOS S/ CUSTOS E DESPESAS INCORRIDOS" },
+    { codigo: "62", descricao: "DEBITADO" },
+    { codigo: "63", descricao: "DEBITADO CONFORME EXTRATO" },
+    { codigo: "64", descricao: "DEBITO" },
+    { codigo: "65", descricao: "DEBITO APURADO CONF. RAICMS" },
+    { codigo: "66", descricao: "DEBITO APURADO CONF. RAIPI" },
+    { codigo: "67", descricao: "DEFICIT" },
+    { codigo: "68", descricao: "DEPOSITO CONF. #" },
+    { codigo: "69", descricao: "DEPOSITOS CONFORME EXTRATO" },
+    { codigo: "70", descricao: "DEPRECIACAO" },
+    { codigo: "71", descricao: "DEPRECIACAO REF. AO MES DE #N" },
+    { codigo: "72", descricao: "DESBLOQUEIO DE DEPOSITO CONFORME EXTRATO" },
+    { codigo: "73", descricao: "DESCONTOS" },
+    { codigo: "74", descricao: "DESCONTO CONCEDIDO REF. NF. #" },
+    { codigo: "75", descricao: "DESCONTO CONF. TERMO DE RESCISAO" },
+    { codigo: "76", descricao: "DESCONTO DE I.N.S.S. S/PAGAMENTO SEGURADOS AUTONOMOS" },
+    { codigo: "77", descricao: "DESCONTO NA FOLHA DE PAGAMENTO DE AUTONOMOS REF." },
+    { codigo: "78", descricao: "DESCONTO NA FOLHA DE PAGAMENTO DOS EMPREGADOS REF." },
+    { codigo: "79", descricao: "DESCONTO OBTIDO CONF. NF. #" },
+    { codigo: "80", descricao: "DESCONTO S/FERIAS" },
+    { codigo: "81", descricao: "DESCONTO S/PRO LABORE REF." },
+    { codigo: "82", descricao: "DESCONTO S/REMUNERACAO A ADMINISTRADOR REF." },
+    { codigo: "83", descricao: "DEVOLUCAO CONFORME NOTA FISCAL" },
+    { codigo: "84", descricao: "DEVOLUCAO CONF. NF. #" },
+    { codigo: "85", descricao: "DOACAO" },
+    { codigo: "86", descricao: "DUPLICATA EM COBRANCA" },
+    { codigo: "87", descricao: "EMISSAO DE NOTA PROMISSORIA P/ #" },
+    { codigo: "88", descricao: "EMPRESTIMO" },
+    { codigo: "89", descricao: "ENCARGO #" },
+    { codigo: "90", descricao: "ENTRADA" },
+    { codigo: "91", descricao: "ENTRADA CONFORME NOTA FISCAL" },
+    { codigo: "92", descricao: "ESTOQUE EXISTENTE NO" },
+    { codigo: "93", descricao: "ESTORNO" },
+    { codigo: "94", descricao: "ESTORNO APURADO CONF. RAICMS" },
+    { codigo: "95", descricao: "ESTORNO APURADO CONF. RAIPI" },
+    { codigo: "96", descricao: "EXCLUSAO DO FATURAMENTO CONF. RELATORIO" },
+    { codigo: "97", descricao: "INTEGRALIZACAO" },
+    { codigo: "98", descricao: "JUROS" },
+    { codigo: "99", descricao: "LIBERACAO" },
+    { codigo: "100", descricao: "LOCAÇÃO CONF. FATURA" },
+    { codigo: "101", descricao: "LOCAÇÃO CONF. RECIBO" },
+    { codigo: "102", descricao: "LUCRO" },
+    { codigo: "103", descricao: "MATRÍCULAS DEVOLVIDAS" },
+    { codigo: "104", descricao: "MENSALIDADE" },
+    { codigo: "105", descricao: "MULTAS" },
+    { codigo: "106", descricao: "PAGAMENTO" },
+    { codigo: "107", descricao: "PAGAMENTO #D" },
+    { codigo: "108", descricao: "PAGAMENTO CONF. COMPROVANTE" },
+    { codigo: "109", descricao: "PAGAMENTO CONFORME EXTRATO" },
+    { codigo: "110", descricao: "PAGAMENTO DE CUPOM FISCAL Nº#" },
+    { codigo: "111", descricao: "PAGAMENTO DE EMPRESTIMO CONFORME EXTRATO" },
+    { codigo: "112", descricao: "PAGAMENTO DE RECIBO" },
+    { codigo: "113", descricao: "PAGAMENTO DUPLICATA/RECIBO/NF" },
+    { codigo: "114", descricao: "PAGAMENTO PARCELA/PRESTACAO" },
+    { codigo: "115", descricao: "PAGAMENTO REF. #D DO MES DE #N" },
+    { codigo: "116", descricao: "PAGAMENTO REFERENTE A NOTA FISCAL Nº # DE #D" },
+    { codigo: "117", descricao: "PAGO LIQUIDO DA FOLHA DE PAGAMENTO REF." },
+    { codigo: "118", descricao: "PAGO LIQUIDO DE FERIAS" },
+    { codigo: "119", descricao: "PAGO LIQUIDO RESCISAO" },
+    { codigo: "120", descricao: "PAGO PRO LABORE REF." },
+    { codigo: "121", descricao: "PELO PAGAMENTO DO" },
+    { codigo: "122", descricao: "PELO RECEBIMENTO DO" },
+    { codigo: "123", descricao: "PERDA CONF. NF." },
+    { codigo: "124", descricao: "PERDAS" },
+    { codigo: "125", descricao: "PERDAS DECORRENTES DO NAO APROVEITAMENTO DO ICMS A APROPRIAR S/IMOBILIZADO" },
+    { codigo: "126", descricao: "PREJUIZO" },
+    { codigo: "127", descricao: "PRESTAÇÃO DE CONTAS DE #C CONFORME" },
+    { codigo: "128", descricao: "PROVISAO" },
+    { codigo: "129", descricao: "QUOTAS #" },
+    { codigo: "130", descricao: "QUOTAS CEDIDAS CONF. ALTERACAO CONTRATUAL" },
+    { codigo: "131", descricao: "QUOTAS RECEBIDAS CONF. ALTERACAO CONTRATUAL" },
+    { codigo: "132", descricao: "RECEBIMENTO" },
+    { codigo: "133", descricao: "RECEBIMENTO  # #C" },
+    { codigo: "134", descricao: "RECEBIMENTO #D" },
+    { codigo: "135", descricao: "RECEBIMENTO CONF. DUPLICATA No. #" },
+    { codigo: "136", descricao: "RECEBIMENTO REFERENTE A NOTA FISCAL Nº # DE #C" },
+    { codigo: "137", descricao: "RECEBIMENTO REFERENTE A NOTA FISCAL Nº # DE #C" },
+    { codigo: "138", descricao: "RECEBIMENTOS CONFORME EXTRATO" },
+    { codigo: "139", descricao: "RECOLHIMENTO" },
+    { codigo: "140", descricao: "RECOLHIMENTO DE #D REF. AO MES DE #N" },
+    { codigo: "141", descricao: "RECUPERACAO" },
+    { codigo: "142", descricao: "REEMBOLSO" },
+    { codigo: "143", descricao: "REMESSA CONF. NF." },
+    { codigo: "144", descricao: "REMUNERACOES CONF. FOLHA DE PAGAMENTO REF." },
+    { codigo: "145", descricao: "REMUNERACOES CONF. TERMO DE RESCISAO" },
+    { codigo: "146", descricao: "RENDIMENTO S/APLICACAO NO #D MES #N" },
+    { codigo: "147", descricao: "RESGATE" },
+    { codigo: "148", descricao: "RETENCAO" },
+    { codigo: "149", descricao: "RETENCAO DE IRRF-APF REF. A #N DE #D" },
+    { codigo: "150", descricao: "RETIRADA" },
+    { codigo: "151", descricao: "RETORNO" },
+    { codigo: "152", descricao: "RETORNO CONFORME NOTA FISCAL" },
+    { codigo: "153", descricao: "SAIDA" },
+    { codigo: "154", descricao: "SAIDA CONF. NF." },
+    { codigo: "155", descricao: "SALARIO FAMILIA CONF. FOLHA DE PAGAMENTO" },
+    { codigo: "156", descricao: "SALARIO MATERNIDADE CONF. FOLHA DE PAGAMENTO" },
+    { codigo: "157", descricao: "SALDO INICIAL EM #M" },
+    { codigo: "158", descricao: "SAQUE AVULSO/CAIXA ELETRONICO CONFORME EXTRATO" },
+    { codigo: "159", descricao: "SERVICO" },
+    { codigo: "160", descricao: "SERVICOS PRESTADOS CONFORME NOTA FISCAL" },
+    { codigo: "161", descricao: "SERVICOS PRESTADOS SEGURADOS AUTONOMOS" },
+    { codigo: "162", descricao: "SIMPLES FATURAMENTO CONFORME NOTA FISCAL" },
+    { codigo: "163", descricao: "SUBSCRICAO" },
+    { codigo: "164", descricao: "SUPERAVIT" },
+    { codigo: "165", descricao: "SUPRIMENTO #" },
+    { codigo: "166", descricao: "TAXAS" },
+    { codigo: "167", descricao: "TRANSFERENCIA" },
+    { codigo: "168", descricao: "TRANSFERENCIA CONFORME NOTA FISCAL" },
+    { codigo: "169", descricao: "TRANSFERENCIA CONFORME EXTRATO" },
+    { codigo: "170", descricao: "TRANSFERENCIA DE DEPRECIACAO ACUMULADA" },
+    { codigo: "171", descricao: "TRANSFERENCIA P/APURACAO DO RESULTADO" },
+    { codigo: "172", descricao: "TRANSFERENCIA P/LIQUIDACAO-EXTINCAO" },
+    { codigo: "173", descricao: "VALOR #" },
+    { codigo: "174", descricao: "VALOR A APROPRIAR" },
+    { codigo: "175", descricao: "VALOR A INTEGRALIZAR" },
+    { codigo: "176", descricao: "VALOR A SER PAGO FUTURAMENTE" },
+    { codigo: "177", descricao: "VALOR A SER PAGO REF." },
+    { codigo: "178", descricao: "VALOR A SER PAGO REF. #N - RECIBO" },
+    { codigo: "179", descricao: "VALOR A SER RECEBIDO REFERENTE MATRICULAS DE #N" },
+    { codigo: "180", descricao: "VALOR A SER RECEBIDO REFERENTE MENSALIDADES DE #N" },
+    { codigo: "181", descricao: "VALOR A SER RECOLHIDO CONF. NF." },
+    { codigo: "182", descricao: "VALOR A SER RECUPERADO CONF. NF." },
+    { codigo: "183", descricao: "VALOR DEVIDO COM INCIDENCIA PREVIDENCIARIA CONF. RECIBO" },
+    { codigo: "184", descricao: "VALOR DEVIDO SEM INCIDENCIA PREVIDENCIARIA CONF. RECIBO" },
+    { codigo: "185", descricao: "VALOR RECUPERADO CONF. NF." },
+    { codigo: "186", descricao: "VALOR REFERENTE" },
+    { codigo: "187", descricao: "VARIACOES MONETARIAS" },
+    { codigo: "188", descricao: "VENDA" },
+    { codigo: "189", descricao: "VENDA CONFORME NOTA FISCAL" },
+    { codigo: "190", descricao: "ZERAMENTO EM #M" },
+    { codigo: "191", descricao: "APURAÇÃO DO CUSTO EM #M" },
+    { codigo: "192", descricao: "PAGO LIQUIDO DE 13º SALARIO" },
+    { codigo: "193", descricao: "VALOR A SER COMPENSADO" },
+    { codigo: "194", descricao: "RECEITA NA ALIENAÇÃO" },
+    { codigo: "195", descricao: "CUSTO NA ALIENAÇÃO" },
+    { codigo: "196", descricao: "ESTORNO DE ICMS SOBRE ATIVO IMOBILIZADO" },
+    { codigo: "197", descricao: "PAGAMENTO ALUGUEL REF. MÊS #A" },
+    { codigo: "198", descricao: "DESPESAS BANCÁRIAS" },
+    { codigo: "199", descricao: "VALOR A RECUPERAR #A" },
+    { codigo: "200", descricao: "RECEITA NA ALIENAÇÃO" },
+    { codigo: "201", descricao: "CUSTO REFERENTE A ALIENAÇÃO" },
+    { codigo: "202", descricao: "VALOR DO CRÉDITO ICMS NÃO APROVEITADO EM RELAÇÃO À OPERAÇÕES ISENTAS" },
+    { codigo: "203", descricao: "VALOR DEBITADO NO BANCO BRADESCO S/A REF." },
+    { codigo: "204", descricao: "VALOR CREDITADO NO BANCO BRADESCO S//A REF." },
+    { codigo: "205", descricao: "VALOR DEBITADO NO BANCO DO BRASIL S/A REF." },
+    { codigo: "206", descricao: "VALOR CREDITADO NO BANCO DO BRASIL S/A REF." },
+    { codigo: "207", descricao: "VALOR DEBITADO NO BANCO ITAÚ S/A REF." },
+    { codigo: "208", descricao: "VALOR CREDITADO NO BANCO ITAÚ S/A REF." },
+    { codigo: "209", descricao: "VALOR DEBITADO NO BANCO CAIXA ECONOMICA FEDERAL S/A REF." },
+    { codigo: "210", descricao: "VALOR CREDITADO NO BANCO CAIXA ECONOMICA FEDERAL S/A REF." },
+    { codigo: "211", descricao: "VALOR DEBITADO NO BANCO GRAFENO S/A REF." },
+    { codigo: "212", descricao: "VALOR CREDITADO NO BANCO GRAFENO S/A REF." },
+    { codigo: "213", descricao: "VALOR DEBITADO NO BANCO DAYCOVAL S/A REF." },
+    { codigo: "214", descricao: "VALOR CREDITADO NO BANCO DAYCOVAL S/A REF." },
+    { codigo: "215", descricao: "VALOR DEBITADO NO BANCO SAFRA S/A REF." },
+    { codigo: "216", descricao: "VALOR CREDITADO NO BANCO SAFRA S/A REF." },
+    { codigo: "217", descricao: "VALOR DEBITADO NO BANCO ABC S/A REF." },
+    { codigo: "218", descricao: "VALOR CREDITADO NO BANCO ABC S/A REF." },
+    { codigo: "219", descricao: "VALOR DEBITADO NO BANCO FIBRA S/A REF." },
+    { codigo: "220", descricao: "VALOR CREDITADO NO BANCO FIBRA S/A REF." },
+    { codigo: "221", descricao: "VALOR DEBITADO NO BANCO C6 REF." },
+    { codigo: "222", descricao: "VALOR CREDITADO NO BANCO C6 REF." },
+    { codigo: "223", descricao: "VALOR DEBITADO NO BANCO SANTANDER S/A REF." },
+    { codigo: "224", descricao: "VALOR CREDITADO NO BANCO SANTANDER S/A REF." },
+    { codigo: "225", descricao: "VALOR DEBITADO NO BANCO SICREDI S/A REF." },
+    { codigo: "226", descricao: "VALOR CREDITADO NO BANCO SICREDI S/A REF." },
+    { codigo: "227", descricao: "VALOR DE RATEIO DE DESPESA REF." },
+    { codigo: "228", descricao: "VALOR DE RATEIO DE RECEITA REF." },
+    { codigo: "229", descricao: "VALOR DEBITADO NO BANCO TOPAZIO S/A REF." },
+    { codigo: "230", descricao: "VALOR CREDITADO NO BANCO TOPAZIO S/A REF." },
+    { codigo: "231", descricao: "VALOR DEBITADO NO BANCO SOFISA S/A REF." },
+    { codigo: "232", descricao: "VALOR CREDITADO NO BANCO SOFISA S/A REF." },
+    { codigo: "233", descricao: "NOSSO PAGAMENTO REF." },
+    { codigo: "234", descricao: "NOSSO RECEBIMENTO REF." },
+    { codigo: "235", descricao: "VALOR DEBITADO NO BANCO BS2 S/A REF." },
+    { codigo: "236", descricao: "VALOR CREDITADO NO BANCO BS2 S/A REF." },
+    { codigo: "237", descricao: "VALOR DEBITADO NO BANCO BIB S/A REF." },
+    { codigo: "238", descricao: "VALOR CREDITADO NO BANCO BIB S/A REF." },
+    { codigo: "239", descricao: "VALOR DEBITADO NO BANCO PINE S/A REF." },
+    { codigo: "240", descricao: "VALOR CREDITADO NO BANCO PINE S/A REF." },
+    { codigo: "241", descricao: "VALOR DEBITADO NO BANCO MERCADO PAGO REF." },
+    { codigo: "242", descricao: "VALOR CREDITADO NO BANCO MERCADO PAGO REF." },
+    { codigo: "243", descricao: "VALOR DE ARRENDAMENTO A RECEBER CONFORME CONTRATO" },
+    { codigo: "244", descricao: "VALOR DE PIS A RECUPERAR S/IMOBILIZADO" },
+    { codigo: "245", descricao: "VALOR DE COFINS A RECUPERAR S/IMOBILIZADO" },
+    { codigo: "246", descricao: "AQUISIÇÃO DE IMOBILIZADO N/MÊS CONFORME NF." },
+    { codigo: "247", descricao: "COMPRA DE MERCADORIA P/REVENDA CONF. NF." },
+    { codigo: "248", descricao: "INDUSTRIALIZAÇÃO TERCEIROS CONF. NF." },
+    { codigo: "249", descricao: "SERVIÇOS TRANSPORTE CONF. NF." },
+    { codigo: "250", descricao: "COMPRA DE BEM DO ATIVO IMOBILIZADO CONF. NF." },
+    { codigo: "251", descricao: "MATERIAL USO E CONSUMO CONF. NF." },
+    { codigo: "252", descricao: "COMPRA DE MERCADORIA P/INDUSTRIALIZAÇÃO CONF. NF." },
+    { codigo: "253", descricao: "NOTA FISCAL" },
+    { codigo: "254", descricao: "SERVIÇOS TOMADOS CONFORME NF." },
+    { codigo: "255", descricao: "VALOR DE" },
+    { codigo: "256", descricao: "VALOR DE DESC." },
+    { codigo: "257", descricao: "PIS/COFINS/CSLL RETIDO S/TERCEIROS CONF. NF." },
+    { codigo: "258", descricao: "ISS RETIDO S/TERCEIROS CONF. NF." },
+    { codigo: "259", descricao: "IRRF RETIDO S/TERCEIROS CONF. NF." },
+    { codigo: "260", descricao: "INSS RETIDO S/TERCEIROS CONF. NF." },
+    { codigo: "261", descricao: "VALOR DEBITADO NO BANCO SIFRA S/A REF." },
+    { codigo: "262", descricao: "VALOR CREDITADO NO BANCO SIFRA S/A REF." }
+]
+;
+try {
+    const estadoInicial = JSON.parse(localStorage.getItem('systec_sessao_v6') || 'null')
+;
+    sistemaLogado = estadoInicial && estadoInicial.logado === true
+;
+} catch(err) {
+    sistemaLogado = false
+;
+}
+let cacheReceitasRfb = null
+;
+let consultaReceitaEmAndamento = false
+;
+const URL_API_RECEITAS = 'https://siefreceitas.receita.economia.gov.br/api'
+;
+let contasContabeis = JSON.parse(localStorage.getItem('contas_contabeis_systec_v1')) || []
+;
+const CONTAS_CONTABEIS_PADRAO_SYSTEC = `
+OBRIGAÇÕES COM O PESSOAL
+2141101 2.1.4.01.001.00001 6 Salários e ordenados a pagar
+2141102 2.1.4.01.001.00002 6 Pro - labore a pagar
+2141103 2.1.4.01.001.00003 6 Pensão Alimentícia a pagar
+2141104 2.1.4.01.001.00004 6 Autônomos a Pagar
+2141105 2.1.4.01.001.00005 6 Farmácia a Pagar
+2141106 2.1.4.01.001.00006 6 Assistência Médica a pagar
+2141107 2.1.4.01.001.00007 6 Vale Transporte a pagar
+2141108 2.1.4.01.001.00008 6 Rescisões a pagar
+2141109 2.1.4.01.001.00009 6 13º Salário a pagar
+2141110 2.1.4.01.001.00010 6 Contas a Pagar Funcionários
+2141111 2.1.4.01.001.00011 6 Férias a Pagar
+2141112 2.1.4.01.001.00012 6 Adiantamento de Salários a Pagar
+2141113 2.1.4.01.001.00013 6 Adiantamento 13º Salário a Pagar
+2141114 2.1.4.01.001.00014 6 Participação nos Lucros a Pagar
+2141115 2.1.4.01.001.00015 6 Acordos Judico
+DESPESAS ADMINISTRATIVAS COM O PESSOAL
+3221101 3.2.2.01.001.00001 6 Salários e ordenados
+3221102 3.2.2.01.001.00002 6 Pro - labore
+3221103 3.2.2.01.001.00003 6 Prêmios/Gratificações/Bônus
+3221104 3.2.2.01.001.00004 6 13º Salário
+3221105 3.2.2.01.001.00005 6 Férias
+3221106 3.2.2.01.001.00006 6 INSS
+3221107 3.2.2.01.001.00007 6 FGTS
+3221108 3.2.2.01.001.00008 6 Indenizações e aviso prévio
+3221109 3.2.2.01.001.00009 6 Assistência médica/Odontológica/Oftalmo
+3221110 3.2.2.01.001.00010 6 Uniformes e E.P.I.
+3221111 3.2.2.01.001.00011 6 Vale Refeição/Alimentação
+3221112 3.2.2.01.001.00012 6 Vale Transporte
+3221113 3.2.2.01.001.00013 6 Saúde Ocupacional
+3221114 3.2.2.01.001.00014 6 Participação nos Lucros - PL
+3221115 3.2.2.01.001.00015 6 Cesta Básica
+3221116 3.2.2.01.001.00016 6 Horas Extras
+3221117 3.2.2.01.001.00017 6 Periculosidade e Insalubridade
+3221118 3.2.2.01.001.00018 6 Compras de Funcionários
+3221119 3.2.2.01.001.00019 6 Rescisão
+3221120 3.2.2.01.001.00020 6 Comissão
+3221121 3.2.2.01.001.00021 6 Autônomos - Prestação de Serviços
+3221122 3.2.2.01.001.00022 6 Farmácia
+3221123 3.2.2.01.001.00023 6 Salário Horista
+3221124 3.2.2.01.001.00024 6 Adicional Noturno
+3221125 3.2.2.01.001.00025 6 Confraternização
+OBRIGAÇÕES PREVIDENCIÁRIAS
+2141201 2.1.4.01.002.00001 6 INSS a recolher
+2141202 2.1.4.01.002.00002 6 FGTS a recolher
+2141203 2.1.4.01.002.00003 6 Contribuição Sindical a recolher
+2141204 2.1.4.01.002.00004 6 Contribuição Assistencial a recolher
+2141205 2.1.4.01.002.00005 6 Contribuição Confederativa a Recolher
+2141206 2.1.4.01.002.00006 6 Contribuição Desoneração Folha Pagamento
+2141207 2.1.4.01.002.00007 6 Outros Impostos Sociais
+2141208 2.1.4.01.002.00008 6 Contribuição Negocial a Recolher
+2141209 2.1.4.01.002.00009 6 FGTS a Recolher s/13º Salário
+2141210 2.1.4.01.002.00010 6 PIS s/salário a recolher
+2141211 2.1.4.01.002.00011 6 FGTS a Recolher s/rescisão
+DESPESAS GERAIS - ADMINISTRATIVA
+3221401 3.2.2.01.004.00001 6 Energia elétrica
+3221402 3.2.2.01.004.00002 6 Água e esgoto
+3221403 3.2.2.01.004.00003 6 Telefone
+3221404 3.2.2.01.004.00004 6 Despesa correio
+3221405 3.2.2.01.004.00005 6 Seguros
+3221406 3.2.2.01.004.00006 6 Material de escritório
+3221407 3.2.2.01.004.00007 6 Material de higiene e limpeza
+3221408 3.2.2.01.004.00008 6 Serviços Prestados PJ
+3221409 3.2.2.01.004.00009 6 Serviços prestados PF
+3221410 3.2.2.01.004.00010 6 Depreciações e amortizações
+3221411 3.2.2.01.004.00011 6 Xerox / Plastificação / Impressão
+3221412 3.2.2.01.004.00012 6 Despesas cartório e autenticações
+3221413 3.2.2.01.004.00013 6 Assin jornais, revistas,TV e outros
+3221414 3.2.2.01.004.00014 6 Combustíveis / Lubrificantes / Gás
+3221415 3.2.2.01.004.00015 6 Anúncios e Publicações
+3221416 3.2.2.01.004.00016 6 Manutenção de veículos
+3221417 3.2.2.01.004.00017 6 Software / Sistema
+3221418 3.2.2.01.004.00018 6 Manutenção de equipamentos
+3221419 3.2.2.01.004.00019 6 Despesas Diversas
+3221420 3.2.2.01.004.00020 6 Brindes
+3221421 3.2.2.01.004.00021 6 Assinatura de internet/provedor
+3221422 3.2.2.01.004.00022 6 Pedágios / Estacionamentos
+3221423 3.2.2.01.004.00023 6 Manutenção Predial / Instalações
+3221424 3.2.2.01.004.00024 6 Copa e Cozinha
+3221425 3.2.2.01.004.00025 6 Viagens e Estadias
+3221426 3.2.2.01.004.00026 6 Material de Informática
+3221427 3.2.2.01.004.00027 6 Bens de pequeno valor
+3221428 3.2.2.01.004.00028 6 Despesa Condomínio
+3221429 3.2.2.01.004.00029 6 Assistência Técnica
+3221430 3.2.2.01.004.00030 6 Cursos e Treinamentos
+3221431 3.2.2.01.004.00031 6 Material de Uso e Consumo
+3221432 3.2.2.01.004.00032 6 Associação de Classe
+3221433 3.2.2.01.004.00033 6 Serviços Contábeis
+3221434 3.2.2.01.004.00034 6 Monitoramento / Segurança
+3221435 3.2.2.01.004.00035 6 Ações Trabalhistas e Civis
+3221436 3.2.2.01.004.00036 6 Motoboy / Táxi - Adm
+3221437 3.2.2.01.004.00037 6 Eventos
+3221438 3.2.2.01.004.00038 6 Dedetização / Desratização
+3221439 3.2.2.01.004.00039 6 Uniformes e E.P.I.
+3221440 3.2.2.01.004.00040 6 Associação de Classes
+3221441 3.2.2.01.004.00041 6 Consórcios
+3221442 3.2.2.01.004.00042 6 Serviços Advocatícios
+3221443 3.2.2.01.004.00043 6 Embalagens
+3221444 3.2.2.01.004.00044 6 Despesas Com Despachos
+3221445 3.2.2.01.004.00045 6 Armazenagem
+3221446 3.2.2.01.004.00046 6 Despesas com Cartão
+3221447 3.2.2.01.004.00047 6 Fretes e carretos
+3221448 3.2.2.01.004.00048 6 Aluguéis de Imóveis
+3221449 3.2.2.01.004.00049 6 Propaganda e publicidade
+3221450 3.2.2.01.004.00050 6 Aluguéis de máquinas e equipamentos
+3221451 3.2.2.01.004.00051 6 Comissões
+3221452 3.2.2.01.004.00052 6 Assessoria/ Consultoria
+3221453 3.2.2.01.004.00053 6 Provisão Férias e Encargos
+3221454 3.2.2.01.004.00054 6 Provisão 13° Salário e Encargos
+3221455 3.2.2.01.004.00055 6 Provisão de Créditos Duvidosos
+3221456 3.2.2.01.004.00056 6 Impostos e Taxas
+3221457 3.2.2.01.004.00057 6 Despesas c/ Gás
+3221458 3.2.2.01.004.00058 6 Gráfica / Impressos
+3221459 3.2.2.01.004.00059 6 Condução e Transporte
+3221460 3.2.2.01.004.00060 6 Despesas com Veículos / Peças
+3221461 3.2.2.01.004.00061 6 Serviços Prestados por Terceiros
+3221462 3.2.2.01.004.00062 6 Lanches e Refeições
+3221463 3.2.2.01.004.00063 6 Acordo / Depósitos Judiciais
+3221464 3.2.2.01.004.00064 6 Aluguéis / Locações
+3221465 3.2.2.01.004.00065 6 Acordos Trabalhistas
+3221466 3.2.2.01.004.00066 6 Honorários RJ
+3221467 3.2.2.01.004.00067 6 Serviços Financeiros
+3221468 3.2.2.01.004.00068 6 Conservação/Manutenção
+3221469 3.2.2.01.004.00069 6 Despesas c/Refeitório
+3221470 3.2.2.01.004.00070 6 Comissão - PF
+3221471 3.2.2.01.004.00071 6 Comissão - PJ
+3221472 3.2.2.01.004.00072 6 Brindes/Presentes/Amostras
+3221473 3.2.2.01.004.00073 6 Vale Transporte
+3221474 3.2.2.01.004.00074 6 Assistência Médica e Odontológica
+3221475 3.2.2.01.004.00075 6 Bônus Colaboradores
+3221476 3.2.2.01.004.00076 6 Exames Médicos Ocupacionais
+3221477 3.2.2.01.004.00077 6 Farmácia
+3221478 3.2.2.01.004.00078 6 Vale Refeição
+3221479 3.2.2.01.004.00079 6 Pro - labore
+CAIXA
+1111101 1.1.1.01.001.00001 6 Caixa Geral
+1111102 1.1.1.01.001.00002 6 Caixa
+BANCOS CONTA MOVIMENTO
+1112201 1.1.1.02.002.00001 6 Banco do Brasil S.A.
+1112202 1.1.1.02.002.00002 6 Banco Bradesco S.A.
+1112203 1.1.1.02.002.00003 6 Caixa Econômica Federal
+1112204 1.1.1.02.002.00004 6 Banco Itau S.A.
+1112205 1.1.1.02.002.00005 6 Banco Santander S.A.
+1112206 1.1.1.02.002.00006 6 Banco do Brasil C/C 9757-8
+1112207 1.1.1.02.002.00007 6 Banco Bradesco C/C 14.578-5
+1112208 1.1.1.02.002.00008 6 Banco Itau C/C 71807
+1112209 1.1.1.02.002.00009 6 Banco Itau C/C 01636
+1112210 1.1.1.02.002.00010 6 Banco Itau C/C 11200-5
+1112211 1.1.1.02.002.00011 6 Banco Bradesco C/C 14577-7
+1112212 1.1.1.02.002.00012 6 Banco Bradesco C/C 61195-6
+1112213 1.1.1.02.002.00013 6 Banco do Brasil C/C 19652-5
+1112214 1.1.1.02.002.00014 6 Banco Safra C/C 020512-8
+1112215 1.1.1.02.002.00015 6 Banco Safra C/C 0325-5 - Ag. 09500
+1112216 1.1.1.02.002.00016 6 Banco Safra C/C 018342-9
+1112217 1.1.1.02.002.00017 6 Banco Bradesco S.A. C/C 20030-1
+1112218 1.1.1.02.002.00018 6 Banco Itaú S.A C/C 7888-6
+1112219 1.1.1.02.002.00019 6 Banco Safra c/c 325-5 - Ag. 0957
+1112220 1.1.1.02.002.00020 6 Banco Daycoval C/C 711406
+1112221 1.1.1.02.002.00021 6 Banco Unicred S.A.
+1112222 1.1.1.02.002.00022 6 Banco Itau C/C 22974-9
+1112223 1.1.1.02.002.00023 6 Banco Itau C/C 22972-3
+1112224 1.1.1.02.002.00024 6 Banco Itau C/C 11326-5
+1112225 1.1.1.02.002.00025 6 Banco H.S.B.C
+1112226 1.1.1.02.002.00026 6 Banco Bradesco C/C 7914-6
+1112227 1.1.1.02.002.00027 6 Banco Bradesco S.A
+1112228 1.1.1.02.002.00028 6 Banco Daycoval
+1112229 1.1.1.02.002.00029 6 Banco Bradesco c/c 549
+1112230 1.1.1.02.002.00030 6 Banco Safra S.A
+1112231 1.1.1.02.002.00031 6 Banco Carteira - 16043-7
+1112232 1.1.1.02.002.00032 6 Banco Santander C/C 6441-5
+1112233 1.1.1.02.002.00033 6 Banco Santander S/A
+1112234 1.1.1.02.002.00034 6 Banco Santander C/C 1817-8
+1112235 1.1.1.02.002.00035 6 Banco Itau 13815-1
+1112236 1.1.1.02.002.00036 6 Banco Santander S.A
+1112237 1.1.1.02.002.00037 6 Banco Santander C/C 332-3
+1112238 1.1.1.02.002.00038 6 Banco Cooperativo Sicredi S/A
+1112239 1.1.1.02.002.00039 6 Banco Sicoob S/A
+1112240 1.1.1.02.002.00040 6 Banco Itaú S/A
+1112241 1.1.1.02.002.00041 6 Banco Mercantil S/A
+1112242 1.1.1.02.002.00042 6 Banco Nordeste S/A - 5144-0
+1112243 1.1.1.02.002.00043 6 Banco Nordeste S/A - 5875-4
+1112244 1.1.1.02.002.00044 6 Banco Nordeste S/A - 6755-9
+1112245 1.1.1.02.002.00045 6 Banco Rural S/A
+1112246 1.1.1.02.002.00046 6 Banco Banese S/A
+`
+;
+
+// Estado dos campos fixados
+let travas = {
+    conta_debito: false,
+    conta_credito: false,
+    cod_hist: false,
+    historico: false
+}
+;
+
+// DEFINIÇÃO E CONFIGURAÇÃO DE TEMAS
+const temas = ['dominio-blue', 'green', 'amber', 'as400-blue', 'industrial-gray', 'white-fosforo', 'cyber', 'violet', 'matrix', 'ice', 'fire', 'rose', 'gold', 'terminal-plus', 'deep-sea', 'purple-rain']
+;
+const nomesTemas = {
+    'dominio-blue': 'AZUL ESTILO DOMÍNIO', 
+    'green': 'VERDE FÓSFORO CRT', 
+    'amber': 'ÂMBAR IBM CLASSIC', 
+    'as400-blue': 'AZUL COBALTO AS400',
+    'industrial-gray': 'CINZA INDUSTRIAL',
+    'white-fosforo': 'FÓSFORO BRANCO COMPAQ',
+    'cyber': 'CYBERPUNK NEON RED',
+    'violet': 'VIOLETA SYNTHWAVE',
+    'matrix': 'MATRIX DIGITAL RAIN',
+    'ice': 'AZUL GELO',
+    'fire': 'LARANJA FOGO',
+    'rose': 'ROSA TERMINAL',
+    'gold': 'DOURADO MAINFRAME',
+    'terminal-plus': 'VERDE PLUS MODERNO',
+    'deep-sea': 'AZUL MAR PROFUNDO',
+    'purple-rain': 'CHUVA ROXA'
+}
+;
+let indexTemaAtual = 0
+;
+
+window.onload = function() {
+    // 💾 RECUPERA E APLICA CONFIGURAÇÕES SALVAS ANTERIORMENTE
+    const temaSalvo = localStorage.getItem('systec_tema_v6') || 'dominio-blue'
+;
+    const scanlineSalvo = localStorage.getItem('systec_scanline_v6') || '0.00'
+;
+    localStorage.setItem('systec_scanline_v6', scanlineSalvo)
+;
+    
+    indexTemaAtual = temas.indexOf(temaSalvo)
+;
+    if(indexTemaAtual === -1) indexTemaAtual = 0
+;
+    
+    aplicarTema(temaSalvo)
+;
+    mudarScanline(scanlineSalvo)
+;
+    document.getElementById('selScanline').value = scanlineSalvo
+;
+
+    if(empresaSelecionada) {
+        document.getElementById('lblEmpresa').innerText = empresaSelecionada.nome
+;
+        document.getElementById('lblCnpj').innerText = empresaSelecionada.cnpj
+;
+    }
+    carregarTabelaEmpresas()
+;
+    carregarUsuarios()
+;
+    atualizarTabelaCodigosReceita()
+;
+    atualizarConsultaHistoricos()
+;
+    carregarContasContabeisPadrao()
+;
+    filtrarContasContabeis()
+;
+    restaurarEstadoOperacao()
+;
+}
+;
+
+function carregarUsuarios() {
+    const t = document.getElementById('tabelaUsuarios')
+;
+    t.innerHTML = `<tr><td>AMAURY</td><td>SUPERVISOR MASTER</td><td style="color:#33ff33">ATIVO</td></tr>
+                   <tr><td>ANDREIA</td><td>OPERADOR CONTÁBIL II</td><td style="color:var(--status-color)">ATIVO</td></tr>
+                   <tr><td>MAIRLA</td><td>OPERADOR CONTÁBIL II</td><td style="color:var(--status-color)">ATIVO</td></tr>`
+;
+}
+
+function carregarTabelaEmpresas(filtreRegime = "TODAS") {
+    const tbody = document.getElementById('tabelaEmpresasMestre')
+;
+    tbody.innerHTML = ''
+;
+    
+    const empresasFiltradas = BANCO_EMPRESAS.filter(emp => filtreRegime === "TODAS" || emp.regime === filtreRegime)
+;
+    
+    empresasFiltradas.forEach(emp => {
+        const cnpj = escapeHtml(emp.cnpj)
+;
+        const nome = escapeHtml(emp.nome)
+;
+        const regime = escapeHtml(emp.regime || 'SEM REGIME')
+;
+        const contador = escapeHtml(emp.contador || 'NÃO INFORMADO')
+;
+        
+        const tr = document.createElement('tr')
+;
+        tr.innerHTML = `
+            <td>${cnpj}</td>
+            <td style="color:var(--text-filled)
+;">${nome}</td>
+            <td>${regime}</td>
+            <td>${contador}</td>
+            <td><button class="btn-selecionar" onclick="alocarEmpresa('${cnpj}', '${nome.replace(/'/g, "&#39;")}')">ALOCAR</button></td>
+        `
+;
+        tbody.appendChild(tr)
+;
+    })
+;
+
+    atualizarFiltrosEmpresas()
+;
+}
+
+function atualizarFiltrosEmpresas() {
+    document.querySelectorAll('.filtro-regime button').forEach(btn => {
+        const onclick = btn.getAttribute('onclick') || ''
+;
+        const match = onclick.match(/filtrarEmpresas\('([^']+)'\)/)
+;
+        if(!match) return
+;
+
+        const regime = match[1]
+;
+        const qtd = regime === 'TODAS' ? BANCO_EMPRESAS.length : BANCO_EMPRESAS.filter(emp => emp.regime === regime).length
+;
+        btn.innerHTML = `${escapeHtml(regime)} (${qtd})`
+;
+    })
+;
+}
+
+function filtrarEmpresas(regime) {
+    carregarTabelaEmpresas(regime)
+;
+    exibirStatus(`FILTRANDO EMPRESAS POR REGIME: ${regime}`)
+;
+}
+
+function alocarEmpresa(cnpj, nome) {
+    empresaSelecionada = { cnpj, nome }
+;
+    localStorage.setItem('empresa_ativa_v6', JSON.stringify(empresaSelecionada))
+;
+    document.getElementById('lblEmpresa').innerText = nome
+;
+    document.getElementById('lblCnpj').innerText = cnpj
+;
+    salvarEstadoOperacao()
+;
+    exibirModal("SUCESSO", `EMPRESA ${nome} ALOCADA COM SUCESSO NO ECOSSISTEMA SYSTEC.`, 'alerta', () => {
+        mudarAba('lancamentos')
+;
+    })
+;
+}
+
+function baixarModeloEmpresasExcel() {
+    const modelo = [
+        { 'CNPJ': '07.640.029/0001-87', 'RAZÃO SOCIAL / NOME': 'EMPRESA EXEMPLO LTDA', 'REGIME': 'LUCRO REAL', 'CONTADOR': 'MAIRLA' },
+        { 'CNPJ': '12.345.678/0001-90', 'RAZÃO SOCIAL / NOME': 'EXEMPLO COMERCIO E SERVICOS LTDA', 'REGIME': 'SIMPLES NACIONAL', 'CONTADOR': 'ANDREIA' }
+    ]
+;
+
+    const worksheet = XLSX.utils.json_to_sheet(modelo)
+;
+    worksheet['!cols'] = [{wch: 22}, {wch: 45}, {wch: 22}, {wch: 20}]
+;
+    const workbook = XLSX.utils.book_new()
+;
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'MODELO EMPRESAS')
+;
+    XLSX.writeFile(workbook, 'MODELO_IMPORTACAO_EMPRESAS_SYSTEC.xls', { bookType: 'biff8' })
+;
+    exibirStatus("MODELO DE IMPORTAÇÃO DE EMPRESAS GERADO COM SUCESSO.")
+;
+}
+
+function importarEmpresasExcel(event) {
+    const file = event.target.files[0]
+;
+    if(!file) return
+;
+
+    const reader = new FileReader()
+;
+    reader.onload = function(e) {
+        try {
+            const data = new Uint8Array(e.target.result)
+;
+            const workbook = XLSX.read(data, { type: 'array' })
+;
+            let linhasLidas = 0
+;
+            let adicionadas = 0
+;
+            let duplicadas = 0
+;
+            let invalidas = 0
+;
+            const erros = []
+;
+
+            workbook.SheetNames.forEach(nomeAba => {
+                const linhas = XLSX.utils.sheet_to_json(workbook.Sheets[nomeAba])
+;
+
+                linhas.forEach((linha, indice) => {
+                    linhasLidas++
+;
+
+                    const cnpj = normalizarCnpj(linha['CNPJ'] || linha['DOCUMENTO'] || linha['CGC'] || '')
+;
+                    const nome = limparTexto(linha['RAZÃO SOCIAL / NOME'] || linha['RAZAO SOCIAL / NOME'] || linha['RAZÃO SOCIAL'] || linha['RAZAO SOCIAL'] || linha['NOME'] || linha['NOME FANTASIA'] || '')
+;
+                    const regime = normalizarRegime(linha['REGIME'] || linha['REGIME TRIBUTÁRIO'] || linha['REGIME TRIBUTARIO'] || '')
+;
+                    const contador = limparTexto(linha['CONTADOR'] || linha['RESPONSÁVEL'] || linha['RESPONSAVEL'] || '')
+;
+
+                    if(!cnpj) {
+                        invalidas++
+;
+                        erros.push(`ABA ${nomeAba}, LINHA ${indice + 2}: CNPJ INVÁLIDO OU VAZIO`)
+;
+                        return
+;
+                    }
+
+                    if(!nome) {
+                        invalidas++
+;
+                        erros.push(`ABA ${nomeAba}, LINHA ${indice + 2}: RAZÃO SOCIAL / NOME VAZIO`)
+;
+                        return
+;
+                    }
+
+                    if(BANCO_EMPRESAS.some(emp => emp.cnpj === cnpj)) {
+                        duplicadas++
+;
+                        return
+;
+                    }
+
+                    BANCO_EMPRESAS.push({
+                        cnpj,
+                        nome,
+                        regime: regime || 'LUCRO PRESUMIDO',
+                        contador: contador || 'NÃO INFORMADO'
+                    })
+;
+                    adicionadas++
+;
+                })
+;
+            })
+;
+
+            localStorage.setItem('empresas_mestre_v6', JSON.stringify(BANCO_EMPRESAS))
+;
+            carregarTabelaEmpresas()
+;
+
+            const resumoErros = erros.length ? `\n\nEXEMPLOS DE ERRO:\n${erros.slice(0, 10).join('\n')}` : ''
+;
+            exibirModal("IMPORTAÇÃO DE EMPRESAS CONCLUÍDA", `ARQUIVO: ${file.name}\n\nABAS PROCESSADAS: ${workbook.SheetNames.length}\nLINHAS LIDAS: ${linhasLidas}\nEMPRESAS ADICIONADAS: ${adicionadas}\nDUPLICADAS IGNORADAS: ${duplicadas}\nLINHAS INVÁLIDAS: ${invalidas}${resumoErros}`)
+;
+            event.target.value = ''
+;
+        } catch(err) {
+            exibirModal("ERRO CRÍTICO", "FALHA NA LEITURA DO ARQUIVO EXCEL DE EMPRESAS.")
+;
+        }
+    }
+;
+    reader.readAsArrayBuffer(file)
+;
+}
+
+function normalizarCnpj(valor) {
+    const digitos = String(valor || '').replace(/\D/g, '')
+;
+    if(digitos.length !== 14) return ''
+;
+    return `${digitos.slice(0,2)}.${digitos.slice(2,5)}.${digitos.slice(5,8)}/${digitos.slice(8,12)}-${digitos.slice(12,14)}`
+;
+}
+
+function limparTexto(valor) {
+    return String(valor || '').trim().replace(/\s+/g, ' ').toUpperCase()
+;
+}
+
+function normalizarRegime(valor) {
+    const regime = limparTexto(valor)
+;
+    if(!regime) return ''
+;
+    if(regime.includes('SIMPLES')) return 'SIMPLES NACIONAL'
+;
+    if(regime.includes('PRESUMIDO')) return 'LUCRO PRESUMIDO'
+;
+    if(regime.includes('REAL')) return 'LUCRO REAL'
+;
+    return regime
+;
+}
+
+function escapeHtml(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[caractere]))
+;
+}
+
+function salvarCodigoReceita() {
+    const codigo = limparTexto(document.getElementById('codigoReceita').value)
+;
+    const descricao = limparTexto(document.getElementById('descricaoReceita').value)
+;
+    const classificacao = document.getElementById('classificacaoReceita').value
+;
+
+    if(!codigo || !descricao) {
+        exibirModal("CAMPO OBRIGATÓRIO", "INFORME O CÓDIGO E A DESCRIÇÃO DA RECEITA.")
+;
+        return
+;
+    }
+
+    const duplicado = codigosReceita.some(item => item.codigo === codigo && item.id !== idEdicaoCodigoReceita)
+;
+    if(duplicado) {
+        exibirModal("CÓDIGO DUPLICADO", "JÁ EXISTE UM CÓDIGO DE RECEITA COM ESSE NÚMERO.")
+;
+        return
+;
+    }
+
+    if(idEdicaoCodigoReceita !== null) {
+        codigosReceita = codigosReceita.map(item => item.id === idEdicaoCodigoReceita ? { ...item, codigo, descricao, classificacao } : item)
+;
+    } else {
+        codigosReceita.push({
+            id: Date.now() + Math.random(),
+            codigo,
+            descricao,
+            classificacao
+        })
+;
+    }
+
+    localStorage.setItem('codigos_receita_v6', JSON.stringify(codigosReceita))
+;
+    limparCodigoReceita()
+;
+    atualizarTabelaCodigosReceita()
+;
+    exibirStatus("CÓDIGO DE RECEITA GRAVADO COM SUCESSO.")
+;
+}
+
+function editarCodigoReceita(id) {
+    const item = codigosReceita.find(codigo => codigo.id === id)
+;
+    if(!item) return
+;
+
+    idEdicaoCodigoReceita = id
+;
+    document.getElementById('codigoReceita').value = item.codigo
+;
+    document.getElementById('descricaoReceita').value = item.descricao
+;
+    document.getElementById('classificacaoReceita').value = item.classificacao
+;
+    document.getElementById('btnSalvarCodigoReceita').innerText = "[F2] GRAVAR ALTERAÇÃO"
+;
+    document.getElementById('codigoReceita').focus()
+;
+    exibirStatus("CÓDIGO DE RECEITA EM ALTERAÇÃO.")
+;
+}
+
+function removerCodigoReceita(id) {
+    exibirModal("CONFIRMAR", "EXCLUIR PERMANENTEMENTE ESTE CÓDIGO DE RECEITA?", "confirm", () => {
+        codigosReceita = codigosReceita.filter(item => item.id !== id)
+;
+        localStorage.setItem('codigos_receita_v6', JSON.stringify(codigosReceita))
+;
+        atualizarTabelaCodigosReceita()
+;
+    })
+;
+}
+
+function limparCodigoReceita() {
+    idEdicaoCodigoReceita = null
+;
+    document.getElementById('codigoReceita').value = ''
+;
+    document.getElementById('descricaoReceita').value = ''
+;
+    document.getElementById('classificacaoReceita').value = 'RECEITA OPERACIONAL'
+;
+    document.getElementById('btnSalvarCodigoReceita').innerText = "[F2] GRAVAR CÓDIGO"
+;
+}
+
+function atualizarTabelaCodigosReceita() {
+    const termo = document.getElementById('buscaCodigoReceita')?.value.toUpperCase() || ''
+;
+    const tbody = document.querySelector('#tabelaCodigosReceita tbody')
+;
+    const filtrados = codigosReceita.filter(item =>
+        item.codigo.includes(termo) ||
+        item.descricao.includes(termo) ||
+        item.classificacao.includes(termo)
+    )
+;
+
+    tbody.innerHTML = ''
+;
+    filtrados.forEach(item => {
+        const tr = document.createElement('tr')
+;
+        tr.innerHTML = `
+            <td style="color:var(--status-color)
+; font-weight:bold
+;">${escapeHtml(item.codigo)}</td>
+            <td style="color:var(--text-filled)
+;">${escapeHtml(item.descricao)}</td>
+            <td>${escapeHtml(item.classificacao)}</td>
+            <td class="col-acao">
+                <button class="btn-tabela" onclick="editarCodigoReceita(${item.id})">EDITAR</button>
+                <button class="btn-tabela" onclick="removerCodigoReceita(${item.id})">DELETAR</button>
+            </td>
+        `
+;
+        tbody.appendChild(tr)
+;
+    })
+;
+
+    document.getElementById('totalCodigosReceita').value = filtrados.length
+;
+}
+
+function atualizarConsultaHistoricos() {
+    const codigo = document.getElementById('consultaHistCodigo').value.trim()
+;
+    const descricao = normalizarTexto(document.getElementById('consultaHistDescricao').value)
+;
+    const tbody = document.querySelector('#tabelaConsultaHistoricos tbody')
+;
+    const tbodyCatalogo = document.querySelector('#tabelaCatalogoHistoricos tbody')
+;
+    const filtrados = contas.filter(c => {
+        const codigoMatch = !codigo || String(c.cod_hist).includes(codigo)
+;
+        const descricaoMatch = !descricao || normalizarTexto(c.historico).includes(descricao)
+;
+        return codigoMatch && descricaoMatch
+;
+    })
+;
+    const filtradosCatalogo = HISTORICOS_CONTABEIS_PADRAO.filter(item => {
+        const codigoMatch = !codigo || String(item.codigo).includes(codigo)
+;
+        const descricaoMatch = !descricao || normalizarTexto(item.descricao).includes(descricao)
+;
+        return codigoMatch && descricaoMatch
+;
+    })
+;
+
+    tbody.innerHTML = ''
+;
+    if(contas.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6">NENHUM LANÇAMENTO REGISTRADO.</td></tr>'
+;
+    } else if(filtrados.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6">NENHUM LANÇAMENTO LOCALIZADO PARA O FILTRO INFORMADO.</td></tr>'
+;
+    } else {
+        filtrados.forEach(c => {
+            const tr = document.createElement('tr')
+;
+            tr.innerHTML = `
+                <td style="color:var(--status-color)
+; font-size:10px
+;">${escapeHtml(c.empresa_nome)}</td>
+                <td style="font-size:10px
+;">${escapeHtml(c.empresa_cnpj)}</td>
+                <td>${c.data !== "---" ? formatarData(c.data) : "---"}</td>
+                <td style="color:var(--status-color)
+; font-weight:bold
+;">${escapeHtml(c.cod_hist)}</td>
+                <td style="color:var(--text-filled)
+;">${escapeHtml(c.historico)}</td>
+                <td>${c.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td>
+            `
+;
+            tbody.appendChild(tr)
+;
+        })
+;
+    }
+
+    tbodyCatalogo.innerHTML = ''
+;
+    if(filtradosCatalogo.length === 0) {
+        tbodyCatalogo.innerHTML = '<tr><td colspan="2">NENHUM HISTÓRICO PADRÃO LOCALIZADO PARA O FILTRO INFORMADO.</td></tr>'
+;
+    } else {
+        filtradosCatalogo.forEach(item => {
+            const tr = document.createElement('tr')
+;
+            tr.innerHTML = `
+                <td style="color:var(--status-color)
+; font-weight:bold
+;">${escapeHtml(item.codigo)}</td>
+                <td style="color:var(--text-filled)
+;">${escapeHtml(item.descricao)}</td>
+            `
+;
+            tbodyCatalogo.appendChild(tr)
+;
+        })
+;
+    }
+
+    document.getElementById('consultaHistTotal').value = filtradosCatalogo.length
+;
+}
+
+function limparConsultaHistoricos() {
+    document.getElementById('consultaHistCodigo').value = ''
+;
+    document.getElementById('consultaHistDescricao').value = ''
+;
+    atualizarConsultaHistoricos()
+;
+    salvarEstadoOperacao()
+;
+}
+
+// Controle de Login
+document.getElementById('login_usuario').addEventListener('keydown', e => { if(e.key === 'Enter') document.getElementById('login_senha').focus()
+; })
+;
+document.getElementById('login_senha').addEventListener('keydown', e => { if(e.key === 'Enter') autenticarSistema()
+; })
+;
+
+function autenticarSistema() {
+    const u = document.getElementById('login_usuario').value.trim().toUpperCase()
+;
+    const p = document.getElementById('login_senha').value
+;
+    if((u === 'AMAURY' || u === 'MAIRLA' || u === 'ANDREIA') && p === '421935') {
+        sistemaLogado = true
+;
+        document.getElementById('lblUsuario').innerText = u
+;
+        document.getElementById('telaLogin').style.display = 'none'
+;
+        document.getElementById('sistemaPrincipal').style.display = 'block'
+;
+        atualizarTabela()
+;
+        salvarEstadoOperacao()
+;
+        if(!empresaSelecionada) {
+            mudarAba('empresa')
+;
+            exibirModal("AVISO", "POR FAVOR, ALOQUE UMA EMPRESA MESTRE PARA SEUS LANÇAMENTOS.")
+;
+        } else {
+            document.getElementById('data').focus()
+;
+        }
+    } else {
+        document.getElementById('loginStatus').innerText = "CONEXÃO RECUSADA: DADOS INCORRETOS."
+;
+    }
+}
+
+function mudarAba(abaId) {
+    document.querySelectorAll('.aba-conteudo').forEach(el => el.classList.remove('ativa'))
+;
+    document.querySelectorAll('.aba-btn').forEach(el => el.classList.remove('ativo'))
+;
+    document.getElementById(`aba-${abaId}`).classList.add('ativa')
+;
+    if(abaId === 'lancamentos') document.getElementById('btnAbaLancamentos').classList.add('ativo')
+;
+    if(abaId === 'consulta-receita-externa') document.getElementById('btnAbaConsultaReceitaExterna').classList.add('ativo')
+;
+    if(abaId === 'contas-contabeis') document.getElementById('btnAbaContasContabeis').classList.add('ativo')
+;
+    exibirStatus(`NAVEGAÇÃO EFETUADA PARA O MENU M-${abaId.toUpperCase()}`)
+;
+}
+
+function buscarReceitaExterna() {
+    buscarReceitaSief()
+;
+}
+
+async function buscarReceitaSief() {
+    const termo = document.getElementById('inputBuscaReceitaExterna').value.trim()
+;
+    const resultado = document.getElementById('resultadoConsultaReceitaExterna')
+;
+
+    if(!termo) {
+        exibirModal("ATENÇÃO", "DIGITE O CÓDIGO OU TERMO PARA CONSULTAR OS CÓDIGOS DE RECEITA.")
+;
+        document.getElementById('inputBuscaReceitaExterna').focus()
+;
+        return
+;
+    }
+
+    if(consultaReceitaEmAndamento) return
+;
+
+    consultaReceitaEmAndamento = true
+;
+    resultado.innerHTML = `<div class="resultado-receita-card">CONSULTANDO A BASE SIEF RECEITAS...</div>`
+;
+
+    try {
+        const termoNumerico = termo.replace(/\D/g, '')
+;
+        let receitas = []
+;
+
+        if(termoNumerico) {
+            const codigo = termoNumerico
+;
+            receitas = await buscarReceitaPorCodigo(codigo)
+;
+
+            if(!receitas.length) {
+                const todas = await carregarReceitasRfb()
+;
+                receitas = todas
+                    .filter(item => String(item.recCd || '').padStart(4, '0') === codigo.padStart(4, '0'))
+                    .slice(0, 50)
+;
+            }
+        } else {
+            const todas = await carregarReceitasRfb()
+;
+            const termoNormalizado = normalizarTexto(termo)
+;
+            receitas = todas
+                .filter(item => normalizarTexto(item.recNm || '').includes(termoNormalizado))
+                .slice(0, 50)
+;
+        }
+
+        if(!receitas.length) {
+            resultado.innerHTML = `<div class="resultado-receita-card">NENHUM CÓDIGO DE RECEITA LOCALIZADO PARA: ${escapeHtml(termo.toUpperCase())}</div>`
+;
+            exibirStatus(`NENHUM RESULTADO PARA CÓDIGO DE RECEITA: ${termo.toUpperCase()}`)
+;
+            return
+;
+        }
+
+        resultado.innerHTML = receitas.map(formatarReceitaRfb).join('')
+;
+        exibirStatus(`CÓDIGO DE RECEITA CONSULTADO: ${termo.toUpperCase()} - ${receitas.length} RESULTADO(S)`)
+;
+    } catch(erro) {
+        resultado.innerHTML = `<div class="resultado-receita-card">ERRO NA CONSULTA: ${escapeHtml(erro.message || erro)}</div>`
+;
+        exibirStatus(`ERRO NA CONSULTA DE CÓDIGO DE RECEITA: ${termo.toUpperCase()}`)
+;
+    } finally {
+        consultaReceitaEmAndamento = false
+;
+    }
+}
+
+function limparConsultaReceitaExterna() {
+    document.getElementById('inputBuscaReceitaExterna').value = ''
+;
+    document.getElementById('resultadoConsultaReceitaExterna').innerHTML = ''
+;
+    document.getElementById('inputBuscaReceitaExterna').focus()
+;
+}
+
+async function carregarReceitasRfb() {
+    if(cacheReceitasRfb) return cacheReceitasRfb
+;
+
+    const resposta = await fetch(`${URL_API_RECEITAS}/receitas/`, {
+        headers: { Accept: 'application/json' }
+    })
+;
+
+    if(!resposta.ok) throw new Error(`ERRO ${resposta.status} AO CARREGAR A BASE DA RECEITA FEDERAL.`)
+;
+
+    const dados = await resposta.json()
+;
+    cacheReceitasRfb = Array.isArray(dados) ? dados : []
+;
+    return cacheReceitasRfb
+;
+}
+
+function normalizarTexto(texto) {
+    return String(texto || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+;
+}
+
+function formatarReceitaRfb(item) {
+    const codigo = padCodigoReceita(item.recCd)
+;
+    const nome = escapeHtml(item.recNm || 'SEM DESCRIÇÃO')
+;
+    const inicio = item.dtInicioVigencia ? formatarDataReceita(item.dtInicioVigencia) : 'NÃO INFORMADA'
+;
+    const fim = item.dtFimVigencia ? formatarDataReceita(item.dtFimVigencia) : 'VIGENTE'
+;
+    const fundamentos = Array.isArray(item.fundamentos) && item.fundamentos.length
+        ? item.fundamentos.map(formatarFundamentoReceita).join('')
+        : '<div class="resultado-receita-fundamento">SEM LEGISLAÇÃO VINCULADA.</div>'
+;
+
+    return `
+        <div class="resultado-receita-card">
+            <div class="resultado-receita-titulo">CÓDIGO ${codigo}</div>
+            <div class="resultado-receita-nome">${nome}</div>
+            <div class="resultado-receita-meta">INÍCIO DA VIGÊNCIA: ${inicio} | FIM DA VIGÊNCIA: ${fim}</div>
+            ${fundamentos}
+        </div>
+    `
+;
+}
+
+function formatarFundamentoReceita(fundamento) {
+    const tipoAto = fundamento.tpAto ? escapeHtml(fundamento.tpAto.descricao || '') : ''
+;
+    const numero = escapeHtml(fundamento.numero || '')
+;
+    const data = fundamento.data ? formatarDataReceita(fundamento.data) : ''
+;
+    const texto = fundamento.texto ? escapeHtml(fundamento.texto) : ''
+;
+    const descricao = texto || `${tipoAto} ${numero}`.trim() || 'SEM DESCRIÇÃO'
+;
+
+    return `<div class="resultado-receita-fundamento"><strong>LEGISLAÇÃO:</strong> ${descricao}${data ? `<br>DATA: ${data}` : ''}</div>`
+;
+}
+
+function padCodigoReceita(codigo) {
+    const numero = parseInt(codigo, 10)
+;
+    return isNaN(numero) ? String(codigo || '') : String(numero).padStart(4, '0')
+;
+}
+
+function formatarDataReceita(data) {
+    const partes = String(data).split('-')
+;
+    if(partes.length !== 3) return data
+;
+    return `${partes[2]}/${partes[1]}/${partes[0]}`
+;
+}
+
+async function buscarReceitaPorCodigo(codigo) {
+    const resposta = await fetch(`${URL_API_RECEITAS}/receitas/${codigo}`, {
+        headers: { Accept: 'application/json' }
+    })
+;
+
+    if(resposta.status === 404) return []
+;
+    if(!resposta.ok) throw new Error(`ERRO ${resposta.status} AO CONSULTAR A RECEITA FEDERAL.`)
+;
+
+    const item = await resposta.json()
+;
+    return Array.isArray(item) ? item : (item ? [item] : [])
+;
+}
+
+function carregarContasContabeisPadrao() {
+    const mapaContas = new Map(contasContabeis.map(item => [item.codigo, item]))
+;
+    let adicionadas = 0
+;
+    let atualizadas = 0
+;
+    let categoriaAtual = ''
+;
+
+    CONTAS_CONTABEIS_PADRAO_SYSTEC.split(/\r?\n/).forEach(linha => {
+        const linhaTratada = limparLinhaContaContabil(linha)
+;
+        if(!linhaTratada) return
+;
+
+        if(!/^\d/.test(linhaTratada)) {
+            categoriaAtual = linhaTratada
+;
+            return
+;
+        }
+
+        const match = linhaTratada.match(/^(\d{6,})\s+([\d.]+)\s+(\d+)\s+(.+)$/)
+;
+        if(!match) return
+;
+
+        const codigo = match[1]
+;
+        const categoria = categoriaAtual || 'GERAL'
+;
+        const conta = {
+            codigo,
+            codigoFormatado: match[2],
+            nome: limparTexto(match[4]),
+            natureza: classificarNaturezaConta(codigo),
+            grau: parseInt(match[3], 10),
+            categoria,
+            origem: `CATÁLOGO SYSTEC - ${categoria}`
+        }
+;
+
+        const existente = mapaContas.get(codigo)
+;
+        if(existente && String(existente.origem || '').startsWith('CATÁLOGO SYSTEC')) {
+            Object.assign(existente, conta)
+;
+            atualizadas++
+;
+        } else if(!existente) {
+            contasContabeis.push(conta)
+;
+            mapaContas.set(codigo, conta)
+;
+            adicionadas++
+;
+        }
+    })
+;
+
+    if(adicionadas > 0 || atualizadas > 0) {
+        ordenarContasContabeis()
+;
+        localStorage.setItem('contas_contabeis_systec_v1', JSON.stringify(contasContabeis))
+;
+    }
+}
+
+async function importarContasContabeisPdf(event) {
+    const file = event.target.files[0]
+;
+    if(!file) return
+;
+
+    const status = document.getElementById('statusContasContabeis')
+;
+    status.innerText = 'PROCESSANDO PDF...'
+;
+
+    try {
+        if(!window.pdfjsLib) throw new Error('BIBLIOTECA PDF.JS NÃO CARREGOU. VERIFIQUE A CONEXÃO COM A INTERNET.')
+;
+
+        const data = await file.arrayBuffer()
+;
+        const loadingTask = pdfjsLib.getDocument({ data })
+;
+        const pdf = await loadingTask.promise
+;
+        let texto = ''
+;
+
+        for(let pagina = 1
+; pagina <= pdf.numPages
+; pagina++) {
+            status.innerText = `PROCESSANDO PÁGINA ${pagina} DE ${pdf.numPages}...`
+;
+            const page = await pdf.getPage(pagina)
+;
+            const conteudo = await page.getTextContent()
+;
+            texto += conteudo.items.map(item => item.str || '').join(' ') + '\n'
+;
+        }
+
+        const contasImportadas = extrairContasContabeisTexto(texto)
+;
+        if(!contasImportadas.length) {
+            status.innerText = 'PDF PROCESSADO, MAS NENHUMA CONTA CONTÁBIL FOI LOCALIZADA.'
+;
+            exibirModal('IMPORTAÇÃO DE CONTAS', 'NENHUMA CONTA CONTÁBIL FOI LOCALIZADA NO PDF. ENVIE UM PDF COM CÓDIGO E NOME DA CONTA, EX: 1.1.01.0001 - CAIXA.')
+;
+            event.target.value = ''
+;
+            return
+;
+        }
+
+        const mapaContas = new Map(contasContabeis.map(item => [item.codigo, item]))
+;
+        let adicionadas = 0
+;
+        let atualizadas = 0
+;
+
+        contasImportadas.forEach(conta => {
+            const existente = mapaContas.get(conta.codigo)
+;
+            if(existente) {
+                Object.assign(existente, conta)
+;
+                atualizadas++
+;
+            } else {
+                contasContabeis.push(conta)
+;
+                mapaContas.set(conta.codigo, conta)
+;
+                adicionadas++
+;
+            }
+        })
+;
+
+        ordenarContasContabeis()
+;
+        localStorage.setItem('contas_contabeis_systec_v1', JSON.stringify(contasContabeis))
+;
+        document.getElementById('buscaContaContabil').value = ''
+;
+        filtrarContasContabeis()
+;
+
+        exibirModal('IMPORTAÇÃO DE CONTAS CONCLUÍDA', `ARQUIVO: ${file.name}\nPÁGINAS PROCESSADAS: ${pdf.numPages}\nCONTAS IDENTIFICADAS: ${contasImportadas.length}\nCONTAS ADICIONADAS: ${adicionadas}\nCONTAS ATUALIZADAS: ${atualizadas}\nTOTAL NO SISTEMA: ${contasContabeis.length}`)
+;
+    } catch(erro) {
+        status.innerText = 'ERRO AO IMPORTAR PDF DE CONTAS CONTÁBEIS.'
+;
+        exibirModal('ERRO NA IMPORTAÇÃO', erro.message || 'FALHA AO PROCESSAR O PDF.')
+;
+    } finally {
+        event.target.value = ''
+;
+    }
+}
+
+function extrairContasContabeisTexto(texto) {
+    const contas = []
+;
+    const vistas = new Set()
+;
+    const linhas = String(texto || '').split(/\r?\n/)
+;
+
+    linhas.forEach(linha => {
+        let linhaTratada = limparLinhaContaContabil(linha)
+;
+        if(!linhaTratada) return
+;
+
+        let match = linhaTratada.match(/^(\d[\d.\- ]{2,})\s+(.+)$/)
+;
+        if(!match) match = linhaTratada.match(/^(\d[\d.\- ]{2,})\s+-\s+(.+)$/)
+;
+        if(!match) return
+;
+
+        const codigo = match[1].replace(/[^\d]/g, '')
+;
+        const nome = limparTexto(match[2].replace(/^(CONTA|PLANO|RELATÓRIO|RELATORIO|BALANÇO|BALANCO|DEMONSTRATIVO|ATIVO|PASSIVO|PATRIMÔNIO|PATRIMONIO|RESULTADO|RECEITAS|DESPESAS|CUSTOS)\b.*/i, ''))
+;
+
+        if(codigo.length < 2 || codigo.length > 12 || !nome) return
+;
+        if(vistas.has(codigo)) return
+;
+
+        contas.push({
+            codigo,
+            codigoFormatado: formatarCodigoContabil(codigo),
+            nome,
+            natureza: classificarNaturezaConta(codigo),
+            grau: grauContaContabil(codigo),
+            categoria: 'PDF IMPORTADO',
+            origem: 'PDF IMPORTADO'
+        })
+;
+        vistas.add(codigo)
+;
+    })
+;
+
+    return contas
+;
+}
+
+function limparLinhaContaContabil(linha) {
+    return String(linha || '')
+        .replace(/\t/g, '    ')
+        .replace(/[•●▪]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+;
+}
+
+function formatarCodigoContabil(codigo) {
+    if(codigo.includes('.')) return codigo
+;
+    if(/^(\d)(\d)(\d{2})(\d{4})$/.test(codigo)) return `${codigo[0]}.${codigo[1]}.${codigo.slice(2,4)}.${codigo.slice(4)}`
+;
+    return codigo
+;
+}
+
+function classificarNaturezaConta(codigo) {
+    const primeiro = parseInt(codigo[0], 10)
+;
+    if(primeiro === 1) return 'ATIVO'
+;
+    if(primeiro === 2) return 'PASSIVO'
+;
+    if(primeiro === 3) return 'RESULTADO / DESPESA'
+;
+    if(primeiro === 4) return 'RECEITA'
+;
+    if(primeiro === 5) return 'CUSTO'
+;
+    if(primeiro === 6) return 'DESPESA'
+;
+    if(primeiro === 7) return 'RESULTADO'
+;
+    return 'NÃO IDENTIFICADA'
+;
+}
+
+function grauContaContabil(codigo) {
+    return codigo.includes('.') ? codigo.split('.').length : 1
+;
+}
+
+function ordenarContasContabeis() {
+    contasContabeis.sort((a, b) => a.codigo.localeCompare(b.codigo, undefined, { numeric: true }))
+;
+}
+
+function filtrarContasContabeis() {
+    const termo = normalizarTexto(document.getElementById('buscaContaContabil')?.value || '')
+;
+    const tbody = document.getElementById('tabelaContasContabeis')
+;
+    const status = document.getElementById('statusContasContabeis')
+;
+    const filtradas = contasContabeis.filter(conta => {
+        const textoConta = normalizarTexto(`${conta.codigo} ${conta.codigoFormatado} ${conta.nome} ${conta.natureza} ${conta.categoria || conta.origem || ''}`)
+;
+        return !termo || textoConta.includes(termo)
+;
+    })
+;
+
+    tbody.innerHTML = ''
+;
+    if(!contasContabeis.length) {
+        status.innerText = 'NENHUMA CONTA CONTÁBIL IMPORTADA.'
+;
+        tbody.innerHTML = '<tr><td colspan="3">IMPORTE UM PDF COM O PLANO DE CONTAS PARA COMEÇAR.</td></tr>'
+;
+        return
+;
+    }
+
+    if(!filtradas.length) {
+        status.innerText = `NENHUMA CONTA LOCALIZADA PARA: ${termo || 'FILTRO VAZIO'}`
+;
+        tbody.innerHTML = '<tr><td colspan="3">NENHUMA CONTA CONTÁBIL LOCALIZADA PARA O FILTRO INFORMADO.</td></tr>'
+;
+        return
+;
+    }
+
+    status.innerText = `${filtradas.length} CONTA(S) CONTÁBIL(ÉIS) LOCALIZADA(S) DE ${contasContabeis.length} IMPORTADA(S).`
+;
+    filtradas.forEach(conta => {
+        const tr = document.createElement('tr')
+;
+        tr.innerHTML = `
+            <td style="color:var(--status-color)
+; font-weight:bold
+;">${escapeHtml(conta.codigoFormatado)}</td>
+            <td style="color:var(--text-filled)
+;">${escapeHtml(conta.nome)}</td>
+            <td>${escapeHtml(conta.categoria || conta.origem || '')}</td>
+        `
+;
+        tbody.appendChild(tr)
+;
+    })
+;
+}
+
+function limparContasContabeis() {
+    exibirModal('CONFIRMAR', 'EXCLUIR TODAS AS CONTAS CONTÁBEIS IMPORTADAS DO SISTEMA?', 'confirm', () => {
+        contasContabeis = []
+;
+        localStorage.removeItem('contas_contabeis_systec_v1')
+;
+        document.getElementById('buscaContaContabil').value = ''
+;
+        filtrarContasContabeis()
+;
+        exibirStatus('CONTAS CONTÁBEIS LIMPAS COM SUCESSO.')
+;
+    })
+;
+}
+
+/* ================= GERENCIADOR DE TEMAS COM PERSISTÊNCIA GLOBAL ================= */
+function alternarTema() {
+    indexTemaAtual = (indexTemaAtual + 1) % temas.length
+;
+    aplicarTema(temas[indexTemaAtual])
+;
+}
+
+function definirTemaManual(temaNome) {
+    indexTemaAtual = temas.indexOf(temaNome)
+;
+    aplicarTema(temaNome)
+;
+}
+
+function aplicarTema(temaNome) {
+    document.documentElement.removeAttribute('data-theme')
+;
+    document.body.removeAttribute('data-theme')
+;
+    
+    if(temaNome !== 'dominio-blue') {
+        document.documentElement.setAttribute('data-theme', temaNome)
+;
+        document.body.setAttribute('data-theme', temaNome)
+;
+    }
+    
+    localStorage.setItem('systec_tema_v6', temaNome)
+;
+    
+    const selectTema = document.getElementById('selTemaManual')
+;
+    if(selectTema) selectTema.value = temaNome
+;
+    
+    exibirStatus(`PALETA DE CORES ALTERNADA PARA: ${nomesTemas[temaNome]}`)
+;
+}
+
+function mudarScanline(v) { 
+    document.documentElement.style.setProperty('--scanline-opacity', v)
+; 
+    localStorage.setItem('systec_scanline_v6', v)
+;
+}
+
+function salvarEstadoOperacao() {
+    const estado = {
+        logado: sistemaLogado,
+        usuario: document.getElementById('lblUsuario') ? document.getElementById('lblUsuario').innerText : 'AMAURY',
+        abaAtual: (document.querySelector('.aba-conteudo.ativa') || {}).id ? (document.querySelector('.aba-conteudo.ativa') || {}).id.replace('aba-', '') : 'lancamentos',
+        busca: document.getElementById('busca') ? document.getElementById('busca').value : '',
+        form: {
+            data: document.getElementById('data') ? document.getElementById('data').value : '',
+            conta_debito: document.getElementById('conta_debito') ? document.getElementById('conta_debito').value : '',
+            conta_credito: document.getElementById('conta_credito') ? document.getElementById('conta_credito').value : '',
+            valor_mascara: inputMascara ? inputMascara.value : '',
+            valor: inputOculto ? inputOculto.value : '',
+            cod_hist: document.getElementById('cod_hist') ? document.getElementById('cod_hist').value : '',
+            historico: document.getElementById('historico') ? document.getElementById('historico').value : ''
+        },
+        consultaHistoricos: {
+            codigo: document.getElementById('consultaHistCodigo') ? document.getElementById('consultaHistCodigo').value : '',
+            descricao: document.getElementById('consultaHistDescricao') ? document.getElementById('consultaHistDescricao').value : ''
+        },
+        travas: { ...travas }
+    }
+;
+    localStorage.setItem('systec_sessao_v6', JSON.stringify(estado))
+;
+}
+
+function aplicarTravasNaTela() {
+    const mapa = {
+        conta_debito: 'trava_debito',
+        conta_credito: 'trava_credito',
+        cod_hist: 'trava_cod_hist',
+        historico: 'trava_historico'
+    }
+;
+    Object.keys(mapa).forEach(campo => {
+        const btn = document.getElementById(mapa[campo])
+;
+        if(!btn) return
+;
+        btn.innerText = travas[campo] ? "🔒" : "🔓"
+;
+        btn.classList.toggle('travado', !!travas[campo])
+;
+    })
+;
+}
+
+function restaurarEstadoOperacao() {
+    let estado = null
+;
+    try {
+        estado = JSON.parse(localStorage.getItem('systec_sessao_v6') || 'null')
+;
+    } catch(err) {
+        estado = null
+;
+    }
+
+    if(!estado || !estado.logado) {
+        document.getElementById('telaLogin').style.display = 'block'
+;
+        document.getElementById('sistemaPrincipal').style.display = 'none'
+;
+        return
+;
+    }
+
+    sistemaLogado = true
+;
+    document.getElementById('lblUsuario').innerText = estado.usuario || 'AMAURY'
+;
+    document.getElementById('telaLogin').style.display = 'none'
+;
+    document.getElementById('sistemaPrincipal').style.display = 'block'
+;
+
+    if(estado.travas) travas = { ...travas, ...estado.travas }
+;
+    aplicarTravasNaTela()
+;
+
+    const form = estado.form || {}
+;
+    document.getElementById('data').value = form.data || ''
+;
+    document.getElementById('conta_debito').value = form.conta_debito || ''
+;
+    document.getElementById('conta_credito').value = form.conta_credito || ''
+;
+    inputOculto.value = form.valor || ''
+;
+    inputMascara.value = form.valor_mascara || ''
+;
+    document.getElementById('cod_hist').value = form.cod_hist || ''
+;
+    document.getElementById('historico').value = form.historico || ''
+;
+
+    const consultaHistoricos = estado.consultaHistoricos || {}
+;
+    document.getElementById('consultaHistCodigo').value = consultaHistoricos.codigo || ''
+;
+    document.getElementById('consultaHistDescricao').value = consultaHistoricos.descricao || ''
+;
+
+    if(estado.busca) document.getElementById('busca').value = estado.busca
+;
+    atualizarTabela()
+;
+    atualizarConsultaHistoricos()
+;
+
+    if(!empresaSelecionada) {
+        mudarAba('empresa')
+;
+        exibirModal("AVISO", "POR FAVOR, ALOQUE UMA EMPRESA MESTRE PARA SEUS LANÇAMENTOS.")
+;
+        return
+;
+    }
+
+    mudarAba(estado.abaAtual || 'lancamentos')
+;
+    exibirStatus("SESSÃO RESTAURADA APÓS ATUALIZAÇÃO DA TELA.")
+;
+}
+
+setInterval(() => {
+    const d = new Date()
+;
+    document.getElementById('sysClock').innerText = d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR')
+;
+}, 1000)
+;
+
+// Campo de valor com máscara monetária
+const inputMascara = document.getElementById('valor_mascara')
+;
+const inputOculto = document.getElementById('valor')
+;
+inputMascara.addEventListener('input', e => {
+    let v = e.target.value.replace(/\D/g, "")
+;
+    if(v === "") { inputOculto.value = "0.00"
+; e.target.value = ""
+; return
+; }
+    let f = parseFloat(v) / 100
+; inputOculto.value = f.toFixed(2)
+;
+    e.target.value = f.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+;
+})
+;
+
+const camposForm = ['data', 'conta_debito', 'conta_credito', 'valor_mascara', 'cod_hist', 'historico']
+;
+camposForm.forEach((id, idx) => {
+    document.getElementById(id).addEventListener('keydown', e => {
+        if(e.key === 'Enter') {
+            e.preventDefault()
+;
+            if(idx === camposForm.length - 1) document.getElementById('btnSalvar').focus()
+;
+            else document.getElementById(camposForm[idx+1]).focus()
+;
+        }
+    })
+;
+})
+;
+
+/* ================= CONTROLE DE FIXAÇÃO DE CAMPOS ================= */
+function alternarTrava(campoId) {
+    travas[campoId] = !travas[campoId]
+;
+    
+    let btnId = ''
+;
+    if (campoId === 'conta_debito') btnId = 'trava_debito'
+;
+    else if (campoId === 'conta_credito') btnId = 'trava_credito'
+;
+    else if (campoId === 'cod_hist') btnId = 'trava_cod_hist'
+;
+    else if (campoId === 'historico') btnId = 'trava_historico'
+;
+
+    const btn = document.getElementById(btnId)
+;
+    if(travas[campoId]) {
+        btn.innerText = "🔒"
+;
+        btn.classList.add('travado')
+;
+        exibirStatus(`CAMPO ${campoId.toUpperCase()} FIXADO E RETIDO EM MEMÓRIA.`)
+;
+    } else {
+        btn.innerText = "🔓"
+;
+        btn.classList.remove('travado')
+;
+        exibirStatus(`CAMPO ${campoId.toUpperCase()} DESTRAVADO.`)
+;
+    }
+    salvarEstadoOperacao()
+;
+}
+
+// ================= ROTINA DE IMPORTAÇÃO EXCEL SALVANDO AUTOMÁTICO NO CÓDIGO =================
+function importarExcel(event) {
+    const file = event.target.files[0]
+;
+    if (!file) return
+;
+
+    if(!empresaSelecionada) {
+        exibirModal("REQUISITO", "BLOQUEIO: ALOQUE UMA EMPRESA MESTRE NA ABA M1 ANTES DE IMPORTAR.")
+;
+        return
+;
+    }
+
+    const reader = new FileReader()
+;
+    reader.onload = function(e) {
+        try {
+            const data = new Uint8Array(e.target.result)
+;
+            const workbook = XLSX.read(data, { type: 'array' })
+;
+            const firstSheetName = workbook.SheetNames[0]
+;
+            const worksheet = workbook.Sheets[firstSheetName]
+;
+            const linesMatriz = XLSX.utils.sheet_to_json(worksheet)
+;
+            
+            if(linesMatriz.length === 0) {
+                exibirModal("ERRO LAYOUT", "A PLANILHA SELECIONADA ESTÁ COMPLEMENTAMENTE VAZIA.")
+;
+                return
+;
+            }
+
+            let adicionados = 0
+;
+            let duplicadosIgnorados = 0
+;
+
+            linesMatriz.forEach(linha => {
+                let dataOriginal = linha['DATA'] || linha['DATA LANÇAMENTO'] || linha['DATA LANCTO.'] || ''
+;
+                let ctDebito = String(linha['DÉBITO'] || linha['CONTA DÉBITO'] || linha['DEBITO'] || '').trim()
+;
+                let ctCredito = String(linha['CRÉDITO'] || linha['CONTA CRÉDITO'] || linha['CREDITO'] || '').trim()
+;
+                let vReal = linha['VALOR'] || linha['VALOR (R$)'] || 0
+;
+                let cHist = linha['CÓD.'] || linha['CÓD. HISTÓRICO'] || linha['CÓD. HIST'] || linha['COD_HIST'] || 0
+;
+                let txtHist = String(linha['HISTÓRICO COMPLETO'] || linha['HISTÓRICO'] || '').trim().toUpperCase()
+;
+
+                let dataFormatada = dataOriginal ? tratarDataExcel(dataOriginal) : "---"
+;
+                if(!ctDebito) ctDebito = "---"
+;
+                if(!ctCredito) ctCredito = "---"
+;
+                if(!txtHist) txtHist = "---"
+;
+                
+                let valorFloat = typeof vReal === 'number' ? vReal : parseFloat(String(vReal).replace(/[^\d,-]/g, '').replace(',', '.'))
+;
+                if(isNaN(valorFloat)) valorFloat = 0
+;
+
+                let jahExiste = contas.some(c => 
+                    c.empresa_cnpj === empresaSelecionada.cnpj &&
+                    c.data === dataFormatada && 
+                    c.conta_debito === ctDebito && 
+                    c.conta_credito === ctCredito && 
+                    Math.abs(c.valor - valorFloat) < 0.01 && 
+                    c.cod_hist == cHist &&
+                    c.historico === txtHist
+                )
+;
+
+                if (!jahExiste) {
+                    contas.push({
+                        id: Date.now() + Math.random(),
+                        empresa_nome: empresaSelecionada.nome,
+                        empresa_cnpj: empresaSelecionada.cnpj,
+                        data: dataFormatada,
+                        conta_debito: ctDebito,
+                        conta_credito: ctCredito,
+                        valor: valorFloat,
+                        cod_hist: cHist || 0,
+                        historico: txtHist
+                    })
+;
+                    adicionados++
+;
+                } else {
+                    duplicadosIgnorados++
+;
+                }
+            })
+;
+
+            localStorage.setItem('contas_pagar_v6', JSON.stringify(contas))
+;
+            atualizarTabela()
+;
+            atualizarConsultaHistoricos()
+;
+            salvarEstadoOperacao()
+;
+            exibirModal("IMPORTAÇÃO CONCLUÍDA", `REGISTROS VINCULADOS A:\n${empresaSelecionada.nome}\n\nLOTE INTEGRADO E SALVO: ${adicionados} ITENS SALVOS COM SUCESSO.\nDUPLICADOS EVITADOS: ${duplicadosIgnorados} REGISTROS.`)
+;
+            event.target.value = ''
+;
+        } catch(err) {
+            exibirModal("ERRO CRÍTICO", "FALHA NA LEITURA E PARSE ESTRUTURAL DA PLANILHA.")
+;
+        }
+    }
+;
+    reader.readAsArrayBuffer(file)
+;
+}
+
+function tratarDataExcel(d) {
+    if(typeof d === 'number') {
+        let date = new Date((d - 25569) * 86400 * 1000)
+;
+        return date.toISOString().split('T')[0]
+;
+    }
+    if(String(d).includes('/')) {
+        let partes = String(d).split('/')
+;
+        if(partes[2] && partes[2].length === 4) return `${partes[2]}-${partes[1]}-${partes[0]}`
+;
+    }
+    return String(d)
+;
+}
+
+// ================= GENERATOR DE RELATÓRIO TEXTO (TXT) FORMATADO =================
+function gerarRelatorioTxt() {
+    if (contas.length === 0) {
+        exibirModal("AVISO", "NÃO HÁ LANÇAMENTOS PARA GERAR RELATÓRIO TXT.")
+;
+        return
+;
+    }
+
+    const filtro = document.getElementById('busca').value.toUpperCase()
+;
+    const listaFiltrada = contas.filter(c => c.historico.includes(filtro) || c.empresa_nome.includes(filtro) || c.empresa_cnpj.includes(filtro))
+;
+
+    if (listaFiltrada.length === 0) {
+        exibirModal("AVISO", "NENHUM LANÇAMENTO ENCONTRADO NO FILTRO ATUAL.")
+;
+        return
+;
+    }
+
+    let t = ""
+;
+    const linhaSeparadora = "=".repeat(110) + "\r\n"
+;
+    const subLinha = "-".repeat(110) + "\r\n"
+;
+
+    // Cabeçalho Principal do Arquivo
+    t += linhaSeparadora
+;
+    t += "                       SYSTEC AUTOMAÇÃO COMERCIAL - RELATÓRIO DO LIVRO DIÁRIO\r\n"
+;
+    t += `DATA DA EMISSÃO: ${new Date().toLocaleDateString('pt-BR')} ${new Date().toLocaleTimeString('pt-BR')}\r\n`
+;
+    if(empresaSelecionada) {
+        t += `EMPRESA ALOCADA: ${empresaSelecionada.nome.toUpperCase()}\r\n`
+;
+        t += `CNPJ DA EMPRESA: ${empresaSelecionada.cnpj}\r\n`
+;
+    }
+    t += linhaSeparadora
+;
+
+    // Cabeçalho das Colunas (Posições fixas para alinhamento profissional)
+    t += "DATA        DÉBITO          CRÉDITO          CÓD.      VALOR (R$)      HISTÓRICO\r\n"
+;
+    t += subLinha
+;
+
+    let somaTotal = 0
+;
+
+    // Adição de linhas
+    listaFiltrada.forEach(c => {
+        somaTotal += c.valor
+;
+        let pData = (c.data !== "---" ? formatarData(c.data) : "---").padEnd(12, " ")
+;
+        let pDebito = c.conta_debito.padEnd(16, " ")
+;
+        let pCredito = c.conta_credito.padEnd(17, " ")
+;
+        let pCod = String(c.cod_hist).padEnd(10, " ")
+;
+        let pValor = c.valor.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12, " ") + "   "
+;
+        let pHistorico = c.historico
+;
+
+        t += `${pData}${pDebito}${pCredito}${pCod}${pValor}${pHistorico}\r\n`
+;
+    })
+;
+
+    // Rodapé com somatórios
+    t += subLinha
+;
+    t += `TOTAL DE REGISTROS IMPRESSOS: ${listaFiltrada.length}\r\n`
+;
+    t += `VALOR TOTAL ACUMULADO CONTÁBIL: R$ ${somaTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\r\n`
+;
+    t += linhaSeparadora
+;
+    t += "                                   FIM DO RELATÓRIO LEGADO MAINFRAME\r\n"
+;
+
+    // Disparador de Download do Arquivo TXT
+    const blob = new Blob([t], { type: "text/plain;charset=utf-8" })
+;
+    const link = document.createElement("a")
+;
+    link.href = URL.createObjectURL(blob)
+;
+    link.download = `RELATORIO_DIARIO_${empresaSelecionada ? empresaSelecionada.cnpj.replace(/\D/g,'') : 'GERAL'}.TXT`
+;
+    document.body.appendChild(link)
+;
+    link.click()
+;
+    document.body.removeChild(link)
+;
+    exibirStatus("RELATÓRIO EM ARQUIVO TEXTO TXT GERADO COM SUCESSO.")
+;
+}
+
+// ================= ROTINA DE EXPORTAÇÃO EXCEL =================
+function exportarExcel() {
+    if(contas.length === 0) {
+        exibirModal("AVISO", "NÃO HÁ LANÇAMENTOS ARQUIVADOS PARA EXPORTAR.")
+;
+        return
+;
+    }
+
+    const f = document.getElementById('busca').value.toUpperCase()
+;
+    const contasFiltradas = contas.filter(c => c.historico.includes(f) || c.empresa_nome.includes(f) || c.empresa_cnpj.includes(f))
+;
+
+    if(contasFiltradas.length === 0) {
+        exibirModal("AVISO", "NENHUM DADO ENCONTRADO NO FILTRO ATUAL PARA EXPORTAÇÃO.")
+;
+        return
+;
+    }
+
+    const dadosMapeados = contasFiltradas.map(c => ({
+        'EMPRESA CONTÁBIL': c.empresa_nome,
+        'CNPJ EMPRESA': c.empresa_cnpj,
+        'DATA LANÇAMENTO': c.data !== "---" ? formatarData(c.data) : "---",
+        'CONTA DÉBITO': c.conta_debito,
+        'CONTA CRÉDITO': c.conta_credito,
+        'CÓD. HISTÓRICO': c.cod_hist,
+        'VALOR MESTRE (R$)': c.valor,
+        'HISTÓRICO COMPLETO': c.historico
+    }))
+;
+
+    const worksheet = XLSX.utils.json_to_sheet(dadosMapeados)
+;
+    const workbook = XLSX.utils.book_new()
+;
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'LIVRO DIÁRIO')
+;
+    
+    const maxProps = [{wch: 35}, {wch: 20}, {wch: 15}, {wch: 15}, {wch: 15}, {wch: 15}, {wch: 18}, {wch: 50}]
+;
+    worksheet['!cols'] = maxProps
+;
+
+    XLSX.writeFile(workbook, 'LIVRO_DIARIO_MAINFRAME_MASTER.xlsx')
+;
+    exibirStatus("PLANILHA LIVRO DIÁRIO GERADA COM SUCESSO.")
+;
+}
+
+function gerarBackup() {
+    if(contas.length === 0) { exibirModal("AVISO", "NÃO EXISTEM DADOS PARA EXPORTAÇÃO.")
+; return
+; }
+    const dadosStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(contas))
+;
+    const downloadAnchor = document.createElement('a')
+;
+    downloadAnchor.setAttribute("href", dadosStr)
+;
+    downloadAnchor.setAttribute("download", `BACKUP_MAINFRAME_MASTER.TXT`)
+;
+    document.body.appendChild(downloadAnchor)
+; downloadAnchor.click()
+; downloadAnchor.remove()
+;
+}
+
+function recuperarBackup(event) {
+    const file = event.target.files[0]
+; if (!file) return
+;
+    const reader = new FileReader()
+;
+    reader.onload = function(e) {
+        try {
+            const dadosRecuperados = JSON.parse(e.target.result)
+;
+            if(Array.isArray(dadosRecuperados)) {
+                contas = dadosRecuperados
+;
+                localStorage.setItem('contas_pagar_v6', JSON.stringify(contas))
+;
+                atualizarTabela()
+;
+                atualizarConsultaHistoricos()
+;
+                salvarEstadoOperacao()
+;
+                exibirModal("SUCESSO", "RESTAURAÇÃO DO LOG COMPLETA.")
+;
+            } else { throw new Error()
+; }
+        } catch(err) { exibirModal("ERRO", "ARQUIVO DE BACKUP CORROMPIDO.")
+; }
+    }
+;
+    reader.readAsText(file)
+;
+}
+
+// ================= SALVAMENTO DE REGISTROS DO FORMULÁRIO =================
+function zerarLancamentos() {
+    if(contas.length === 0) {
+        exibirModal("AVISO", "NÃO HÁ LANÇAMENTOS REGISTRADOS PARA ZERAR.")
+;
+        return
+;
+    }
+
+    exibirModal("CONFIRMAR", "ZERAR TODOS OS LANÇAMENTOS REGISTRADOS NO SISTEMA?", "confirm", () => {
+        contas = []
+;
+        idEdicaoEmAndamento = null
+;
+        localStorage.setItem('contas_pagar_v6', JSON.stringify(contas))
+;
+        limparFormulario()
+;
+        atualizarTabela()
+;
+        atualizarConsultaHistoricos()
+;
+        salvarEstadoOperacao()
+;
+        exibirStatus("LANÇAMENTOS ZERADOS COM SUCESSO.")
+;
+    })
+;
+}
+
+function salvarConta() {
+    if(!empresaSelecionada) {
+        exibirModal('CRÍTICA DO SISTEMA', 'NENHUMA EMPRESA ALOCADA. SELECIONE UMA EMPRESA NA ABA M1 ANTES.')
+;
+        return
+;
+    }
+
+    const data = document.getElementById('data').value || "---"
+;
+    const conta_debito = document.getElementById('conta_debito').value.trim().toUpperCase() || "---"
+;
+    const conta_credito = document.getElementById('conta_credito').value.trim().toUpperCase() || "---"
+;
+    const valor = inputOculto.value || "0.00"
+;
+    const cod_hist = document.getElementById('cod_hist').value || "0"
+;
+    const historico = document.getElementById('historico').value.trim().toUpperCase() || "---"
+;
+
+    if(idEdicaoEmAndamento !== null) {
+        contas = contas.map(c => c.id === idEdicaoEmAndamento ? {id: c.id, empresa_nome: c.empresa_nome, empresa_cnpj: c.empresa_cnpj, data, conta_debito, conta_credito, valor: parseFloat(valor), cod_hist: parseInt(cod_hist), historico} : c)
+;
+        cancelarEdicao()
+;
+    } else {
+        contas.push({ 
+            id: Date.now() + Math.random(), 
+            empresa_nome: empresaSelecionada.nome,
+            empresa_cnpj: empresaSelecionada.cnpj,
+            data, conta_debito, conta_credito, valor: parseFloat(valor), cod_hist: parseInt(cod_hist), historico 
+        })
+;
+    }
+    localStorage.setItem('contas_pagar_v6', JSON.stringify(contas))
+;
+    atualizarTabela()
+;
+    atualizarConsultaHistoricos()
+;
+    limparFormulario()
+;
+    document.getElementById('data').focus()
+;
+    salvarEstadoOperacao()
+;
+}
+
+function copiarLancamento(id) {
+    const c = contas.find(item => item.id === id)
+; if(!c) return
+;
+    document.getElementById('data').value = c.data !== "---" ? c.data : ""
+;
+    document.getElementById('conta_debito').value = c.conta_debito !== "---" ? c.conta_debito : ""
+;
+    document.getElementById('conta_credito').value = c.conta_credito !== "---" ? c.conta_credito : ""
+;
+    inputOculto.value = c.valor
+;
+    inputMascara.value = c.valor > 0 ? c.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : ""
+;
+    document.getElementById('cod_hist').value = c.cod_hist !== 0 ? c.cod_hist : ""
+;
+    document.getElementById('historico').value = c.historico !== "---" ? c.historico : ""
+;
+    exibirStatus("COPIADO PARA ENTRADA.")
+;
+    salvarEstadoOperacao()
+;
+}
+
+function editarConta(id) {
+    const c = contas.find(item => item.id === id)
+; if(!c) return
+;
+    idEdicaoEmAndamento = id
+;
+    document.getElementById('data').value = c.data !== "---" ? c.data : ""
+;
+    document.getElementById('conta_debito').value = c.conta_debito !== "---" ? c.conta_debito : ""
+;
+    document.getElementById('conta_credito').value = c.conta_credito !== "---" ? c.conta_credito : ""
+;
+    inputOculto.value = c.valor
+;
+    inputMascara.value = c.valor > 0 ? c.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : ""
+;
+    document.getElementById('cod_hist').value = c.cod_hist !== 0 ? c.cod_hist : ""
+;
+    document.getElementById('historico').value = c.historico !== "---" ? c.historico : ""
+;
+    document.getElementById('formularioTitulo').innerText = "ALTERAÇÃO DE REGISTRO CONTÁBIL LOTE"
+;
+    document.getElementById('btnSalvar').innerText = "[F2] GRAVAR ALTERAÇÃO"
+;
+    salvarEstadoOperacao()
+;
+}
+
+function cancelarEdicao() {
+    idEdicaoEmAndamento = null
+;
+    document.getElementById('formularioTitulo').innerText = "ENTRADA DE ESCRITURAÇÃO CONTÁBIL"
+;
+    document.getElementById('btnSalvar').innerText = "[F2] CONFIRMAR REGISTRO"
+;
+}
+
+function limparFormulario() {
+    document.getElementById('data').value = ''
+;
+    inputOculto.value = ''
+; 
+    inputMascara.value = ''
+;
+
+    if (!travas.conta_debito) document.getElementById('conta_debito').value = ''
+;
+    if (!travas.conta_credito) document.getElementById('conta_credito').value = ''
+;
+    if (!travas.cod_hist) document.getElementById('cod_hist').value = ''
+;
+    if (!travas.historico) document.getElementById('historico').value = ''
+;
+    
+    cancelarEdicao()
+;
+    salvarEstadoOperacao()
+;
+}
+
+function atualizarTabela() {
+    const t = document.getElementById('tabela')
+;
+    const f = document.getElementById('busca').value.toUpperCase()
+;
+    t.innerHTML = ''
+;
+    let total = 0, contador = 0, arrValores = []
+;
+
+    contas.filter(c => c.historico.includes(f) || c.empresa_nome.includes(f) || c.empresa_cnpj.includes(f)).forEach(c => {
+        total += c.valor
+; contador++
+; arrValores.push(c.valor)
+;
+        const tr = document.createElement('tr')
+;
+        tr.innerHTML = `
+            <td style="font-size:10px
+; color:var(--status-color)
+;">${c.empresa_nome}<br><sub>${c.empresa_cnpj}</sub></td>
+            <td>${c.data !== "---" ? formatarData(c.data) : "---"}</td><td>${c.conta_debito}</td><td>${c.conta_credito}</td>
+            <td>${c.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td><td>${c.cod_hist}</td><td>${c.historico}</td>
+            <td class="col-acao">
+                <button class="btn-tabela" onclick="copiarLancamento(${c.id})">COPIAR</button>
+                <button class="btn-tabela" onclick="editarConta(${c.id})">EDITAR</button>
+                <button class="btn-tabela" onclick="removerConta(${c.id})">DELETAR</button>
+            </td>`
+;
+        t.appendChild(tr)
+;
+    })
+;
+
+    document.getElementById('contador_registros').innerText = `TOTAL DE LOTES: ${contador}`
+;
+    document.getElementById('total').innerText = 'TOTAL: ' + total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+;
+
+    if(arrValores.length > 0) {
+        document.getElementById('rel_maior').innerText = Math.max(...arrValores).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+;
+        document.getElementById('rel_menor').innerText = Math.min(...arrValores).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+;
+        document.getElementById('rel_media').innerText = (total / contador).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+;
+    } else {
+        document.getElementById('rel_maior').innerText = "R$ 0,00"
+;
+        document.getElementById('rel_menor').innerText = "R$ 0,00"
+;
+        document.getElementById('rel_media').innerText = "R$ 0,00"
+;
+    }
+}
+
+function removerConta(id) {
+    exibirModal("CONFIRMAR", "EXCLUIR PERMANENTEMENTE ESTA LINHA CONTÁBIL?", "confirm", () => {
+        contas = contas.filter(c => c.id !== id)
+;
+        localStorage.setItem('contas_pagar_v6', JSON.stringify(contas))
+;
+        atualizarTabela()
+;
+        atualizarConsultaHistoricos()
+;
+        salvarEstadoOperacao()
+;
+    })
+;
+}
+
+function formatarData(d) { if(!d || d === "---") return "---"
+; const p = d.split('-')
+; return `${p[2]}/${p[1]}/${p[0]}`
+; }
+function exibirStatus(m) { document.getElementById('status').innerText = `STATUS: ${m}`
+; }
+
+// ================= FUNÇÕES DO MÓDULO M6 - CONSULTA DADOS =================
+function importarParaConsulta(event) {
+    const file = event.target.files[0]
+;
+    if(!file) return
+;
+    const reader = new FileReader()
+;
+    reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result)
+;
+        const workbook = XLSX.read(data, { type: 'array' })
+;
+        const json = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]])
+;
+        
+        window.dadosConsulta = json
+;
+        atualizarTabelaConsulta()
+;
+        exibirStatus("DADOS CARREGADOS NA CONSULTA COM SUCESSO.")
+;
+        event.target.value = ''
+; // Reseta o input
+    }
+;
+    reader.readAsArrayBuffer(file)
+;
+}
+
+function atualizarTabelaConsulta() {
+    const dados = window.dadosConsulta || []
+;
+    const termo = document.getElementById('buscaConsulta').value.toUpperCase()
+;
+    const t = document.getElementById('tabelaConsulta')
+;
+    
+    t.innerHTML = '<thead><tr id="headConsulta"></tr></thead><tbody></tbody>'
+;
+    const head = document.getElementById('headConsulta')
+;
+    const tbody = t.querySelector('tbody')
+;
+
+    if (dados.length > 0) {
+        Object.keys(dados[0]).forEach(k => head.innerHTML += `<th>${k}</th>`)
+;
+        
+        dados.filter(linha => JSON.stringify(linha).toUpperCase().includes(termo)).forEach(linha => {
+            const tr = document.createElement('tr')
+;
+            Object.values(linha).forEach(val => tr.innerHTML += `<td>${val}</td>`)
+;
+            tbody.appendChild(tr)
+;
+        })
+;
+    } else {
+        tbody.innerHTML = '<tr><td>NENHUM DADO CARREGADO.</td></tr>'
+;
+    }
+}
+
+function baixarModeloContasExcel() {
+    const modelo = [
+        { 'CÓDIGO': '1.1.1.01.001', 'NOME': 'CAIXA GERAL', 'CATEGORIA': 'ATIVO' },
+        { 'CÓDIGO': '1.1.1.02.002', 'NOME': 'BANCO DO BRASIL S.A.', 'CATEGORIA': 'ATIVO' },
+        { 'CÓDIGO': '2.1.1.01.001', 'NOME': 'CAPITAL SOCIAL', 'CATEGORIA': 'PASSIVO' },
+        { 'CÓDIGO': '3.2.1.01.001', 'NOME': 'VENDA DE PRODUTOS', 'CATEGORIA': 'RECEITA' },
+        { 'CÓDIGO': '3.2.2.01.001', 'NOME': 'SALARIOS', 'CATEGORIA': 'DESPESA' }
+    ]
+
+    const worksheet = XLSX.utils.json_to_sheet(modelo)
+    worksheet['!cols'] = [{wch: 20}, {wch: 45}, {wch: 20}]
+    const workbook = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'MODELO CONTAS')
+    XLSX.writeFile(workbook, 'MODELO_IMPORTACAO_CONTAS_CONTABEIS.xls', { bookType: 'biff8' })
+    exibirStatus("MODELO DE IMPORTAÇÃO DE CONTAS CONTÁBEIS GERADO COM SUCESSO.")
+}
+
+function importarContasExcel(event) {
+    const file = event.target.files[0]
+    if (!file) return
+
+    const status = document.getElementById('statusImportacaoContas')
+    status.innerText = 'PROCESSANDO ARQUIVO EXCEL...'
+
+    const reader = new FileReader()
+    reader.onload = function(e) {
+        try {
+            const data = new Uint8Array(e.target.result)
+            const workbook = XLSX.read(data, { type: 'array' })
+
+            let adicionadas = 0
+            let atualizadas = 0
+            let invalidas = 0
+            const erros = []
+
+            const mapaContas = new Map(contasContabeis.map(item => [item.codigo, item]))
+
+            workbook.SheetNames.forEach(nomeAba => {
+                const linhas = XLSX.utils.sheet_to_json(workbook.Sheets[nomeAba])
+
+                linhas.forEach((linha, indice) => {
+                    const codigoRaw = String(linha['CÓDIGO'] || linha['CODIGO'] || linha['CÓD'] || linha['COD'] || '').trim()
+                    const nome = String(linha['NOME'] || linha['DESCRIÇÃO'] || linha['DESCRICAO'] || '').trim().toUpperCase()
+                    const categoriaRaw = String(linha['CATEGORIA'] || linha['CATEGORIA CONTA'] || '').trim().toUpperCase()
+
+                    const codigo = codigoRaw.replace(/[^\d.]/g, '').trim()
+                    if (!codigo || !nome) {
+                        invalidas++
+                        erros.push(`ABA ${nomeAba}, LINHA ${indice + 2}: ${!codigo ? 'CÓDIGO INVÁLIDO' : 'NOME VAZIO'}`)
+                        return
+                    }
+
+                    const categoria = categoriaRaw || classificarNaturezaConta(codigo)
+
+                    const conta = {
+                        codigo,
+                        codigoFormatado: codigo,
+                        nome,
+                        natureza: categoria,
+                        grau: codigo.split('.').length,
+                        categoria: categoria,
+                        origem: 'EXCEL IMPORTADO'
+                    }
+
+                    const existente = mapaContas.get(codigo)
+                    if (existente) {
+                        Object.assign(existente, conta)
+                        atualizadas++
+                    } else {
+                        contasContabeis.push(conta)
+                        mapaContas.set(codigo, conta)
+                        adicionadas++
+                    }
+                })
+            })
+
+            if (adicionadas > 0 || atualizadas > 0) {
+                ordenarContasContabeis()
+                localStorage.setItem('contas_contabeis_systec_v1', JSON.stringify(contasContabeis))
+                filtrarContasContabeis()
+            }
+
+            const resumoErros = erros.length ? `\n\nEXEMPLOS DE ERRO:\n${erros.slice(0, 5).join('\n')}` : ''
+            exibirModal("IMPORTAÇÃO CONCLUÍDA", `ARQUIVO: ${file.name}\n\nCONTAS ADICIONADAS: ${adicionadas}\nCONTAS ATUALIZADAS: ${atualizadas}\nLINHAS INVÁLIDAS: ${invalidas}${resumoErros}`)
+            status.innerText = `IMPORTAÇÃO FINALIZADA - ${contasContabeis.length} CONTAS CADASTRADAS.`
+            event.target.value = ''
+        } catch (err) {
+            status.innerText = 'ERRO AO PROCESSAR O ARQUIVO EXCEL.'
+            exibirModal("ERRO CRÍTICO", "FALHA NA LEITURA DO ARQUIVO EXCEL DE CONTAS CONTÁBEIS.")
+        }
+    }
+    reader.readAsArrayBuffer(file)
+}
+
+
+function fecharModal(c) {
+    document.getElementById('cobolModal').style.display = 'none'
+;
+    document.getElementById('modalOverlay').style.display = 'none'
+;
+    if(c && callbackModal) callbackModal()
+;
+}
+document.getElementById('modalBtnOk').addEventListener('click', () => fecharModal(true))
+;
+document.getElementById('modalBtnCancela').addEventListener('click', () => fecharModal(false))
+;
+document.getElementById('busca').addEventListener('input', () => {
+    atualizarTabela()
+;
+    salvarEstadoOperacao()
+;
+})
+;
+window.addEventListener('beforeunload', salvarEstadoOperacao)
+;
+
+window.addEventListener('keydown', e => {
+    if(e.key === 'F5') {
+        salvarEstadoOperacao()
+;
+        return
+;
+    }
+    if(document.getElementById('cobolModal').style.display === 'block') {
+        if(e.key === 'Enter') fecharModal(true)
+; if(e.key === 'Escape') fecharModal(false)
+; return
+;
+    }
+    if(!sistemaLogado) return
+;
+    if(e.key === 'F2') { e.preventDefault()
+; if(document.getElementById('aba-consulta').classList.contains('ativa')) salvarCodigoReceita()
+; else salvarConta()
+; }
+    if(e.key === 'F4') { e.preventDefault()
+; document.getElementById('busca').focus()
+; }
+    if(e.key === 'F7') { e.preventDefault()
+; window.print()
+; }
+    if(e.key === 'F8') { e.preventDefault()
+; gerarRelatorioTxt()
+; }
+    if(e.key === 'F9') { e.preventDefault()
+; alternarTema()
+; }
+})
+;
+</script>
+</body>
+</html>
